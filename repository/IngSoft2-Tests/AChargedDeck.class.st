@@ -31,6 +31,17 @@ AChargedDeck class >> cards: aBlockCollection withNShips: times [
 ]
 
 { #category : 'initialization' }
+AChargedDeck >> dealCardTo: aCardManager [
+
+	cards ifNotEmpty: [
+        aCardManager addASpecificCard: (self pickCard)
+    ].
+
+
+
+]
+
+{ #category : 'initialization' }
 AChargedDeck >> initializeWith: someCards [
 
 	cards:= someCards .

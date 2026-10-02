@@ -30,7 +30,7 @@ CardSpawnerCellTest >> testWhenShipArrivesToCardSpawnerCellThenShipPickACard [
 	anotherShip := Ship named: 'Axiom' withAChargeBasedOn: dices.
 	ships := OrderedCollection with: aShip with:anotherShip .
 
-	cards := OrderedCollection with: 'card1' with: 'card2'.
+	cards := OrderedCollection with: 'card1' with: 'card2' with: 'card3' with: 'card4' with: 'card5'.
 	aDeck := Deck with: cards.
 
 	aGame := SpaceShipGame

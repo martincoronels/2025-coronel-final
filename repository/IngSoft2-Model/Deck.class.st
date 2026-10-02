@@ -16,6 +16,15 @@ Deck class >> with: someCards [
 ]
 
 { #category : 'initialization' }
+Deck >> dealCardTo: aCardManager [
+
+	cards ifNotEmpty: [
+        aCardManager addASpecificCard: (self pickCard)
+    ].
+
+]
+
+{ #category : 'initialization' }
 Deck >> initializeWith: someCards [
 
 	cards := someCards.
@@ -24,6 +33,11 @@ Deck >> initializeWith: someCards [
 { #category : 'initialization' }
 Deck >> pickCard [
 
-	^ cards atRandom.
+	| cardPicked |
+	cardPicked := cards atRandom.
+	
+	cards remove: cardPicked.
+
+	^ cardPicked.
 
 ]

@@ -123,7 +123,7 @@ CardTest >> testWhenTwoShipsStartWithTwoCardsThenTheyHaveTwoCardsInHand [
 	ships := OrderedCollection with: aShip.
 	ships add: anotherShip.
 	
-	cards := OrderedCollection with: 'card1' with: 'card2'.
+	cards := OrderedCollection with: 'card1' with: 'card2' with: 'card3' with: 'card4'.
 	aDeck := Deck with: cards.
 
 	aGame := SpaceShipGame
