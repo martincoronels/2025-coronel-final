@@ -2,8 +2,9 @@ Class {
 	#name : 'Deck',
 	#superclass : 'Object',
 	#instVars : [
-		'cards',
-		'cardsPerShip'
+		'cardsPerShip',
+		'cardsToPlay',
+		'discardPile'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
@@ -18,26 +19,53 @@ Deck class >> with: someCards [
 { #category : 'initialization' }
 Deck >> dealCardTo: aCardManager [
 
-	cards ifNotEmpty: [
+    cardsToPlay ifEmpty: [
+        self refillFromDiscardPile
+    ].
+
+    cardsToPlay ifNotEmpty: [
         aCardManager addASpecificCard: (self pickCard)
     ].
+
+
+
+
+]
+
+{ #category : 'initialization' }
+Deck >> discard: aCard [
+
+    discardPile add: aCard.
+
+
 
 ]
 
 { #category : 'initialization' }
 Deck >> initializeWith: someCards [
 
-	cards := someCards.
+	cardsToPlay := someCards.
+	discardPile := OrderedCollection new.
 ]
 
 { #category : 'initialization' }
 Deck >> pickCard [
 
 	| cardPicked |
-	cardPicked := cards atRandom.
+	cardPicked := cardsToPlay atRandom.
 	
-	cards remove: cardPicked.
+	cardsToPlay remove: cardPicked.
 
 	^ cardPicked.
+
+]
+
+{ #category : 'initialization' }
+Deck >> refillFromDiscardPile [
+
+    cardsToPlay addAll: discardPile.
+    discardPile removeAll.
+
+
 
 ]

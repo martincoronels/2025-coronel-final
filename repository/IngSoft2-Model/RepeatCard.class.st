@@ -9,6 +9,6 @@ Class {
 RepeatCard >> useFrom: aCardOwner to: aCardTarget in: aGame [
 
 	aGame applyLastEffectTo: aCardTarget.
-	aGame eliminate: self from: aCardOwner.
+	aGame discard: self from: aCardOwner.
 	aGame lastPlayedCardWas: self.
 ]
