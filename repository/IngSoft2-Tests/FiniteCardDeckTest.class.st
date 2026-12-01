@@ -7,7 +7,7 @@ Class {
 
 { #category : 'tests' }
 FiniteCardDeckTest >> testWhenAGameStartsWithAFiniteDeckThenShipDoesntGetAnotherCard [
-
+"1"
 	| aGame aBoard aShip ships oneDice dices numberOfCells cells cards aDeck anotherShip |
 	cells := OrderedCollection new.
 	cells add: (NormalCell initializeCellOn: 1).
@@ -52,8 +52,59 @@ FiniteCardDeckTest >> testWhenAGameStartsWithAFiniteDeckThenShipDoesntGetAnother
 ]
 
 { #category : 'tests' }
-FiniteCardDeckTest >> testWhenDeckIsEmptyThenADiscardedCardCanBeDrawnAtACardSpawnerCell [
+FiniteCardDeckTest >> testWhenDeckIsEmptyThenACancelledOverloadCardCanBeDrawnAtACardSpawnerCell [
+"3"
+	| aGame aBoard aShip anotherShip ships oneDice dices numberOfCells cells cards aDeck anOverloadCard aCancellationCard |
+	cells := OrderedCollection new.
+	cells add: (NormalCell initializeCellOn: 1).
+	cells add: (NormalCell initializeCellOn: 2).
+	cells add: (NormalCell initializeCellOn: 3).
+	cells add: (NormalCell initializeCellOn: 4).
+	cells add: (CardSpawnerCell initializeCellOn: 5).
+	cells add: (NormalCell initializeCellOn: 6).
+	cells add: (NormalCell initializeCellOn: 7).
+	numberOfCells := 7.
+	aBoard := Board
+		          withATotalNumberOfCellsOf: numberOfCells
+		          whichAre: cells
+		          andAWormHoleBetweenCells: 6
+		          and: 7.
 
+	oneDice := AChargedDice withATotalNumberOfFacesOf: 4.
+	dices := OrderedCollection with: oneDice.
+	aShip := Ship named: 'Venture' withAChargeBasedOn: dices.
+	anotherShip := Ship named: 'Axiom' withAChargeBasedOn: dices.
+	ships := OrderedCollection with: aShip with: anotherShip.
+
+	anOverloadCard := OverloadCard new.
+	aCancellationCard := CancellationCard new.
+	cards := OrderedCollection
+		         with: anOverloadCard
+		         with: OverloadCard new
+		         with: aCancellationCard
+		         with: CancellationCard new.
+	aDeck := Deck with: cards shuffledBy: (AChargedRandom alwaysReturning: 1).
+
+	aGame := SpaceShipGame
+		         completedAtLap: 1
+		         with: aBoard
+		         and: dices
+		         and: ships
+		         and: aDeck.
+
+	aGame playCard: anOverloadCard from: aShip to: anotherShip.
+	aCancellationCard selectedCard: anOverloadCard.
+	aGame playCard: aCancellationCard from: anotherShip to: aShip.
+	aGame executeTurn.
+	
+	self assert: (aGame shipCardsInHand: aShip ) equals: 2.
+	self assert: ((aGame cardManagerOf: aShip) hasInHand: anOverloadCard).
+	
+]
+
+{ #category : 'tests' }
+FiniteCardDeckTest >> testWhenDeckIsEmptyThenADiscardedRepeatCardCanBeDrawnAtACardSpawnerCell [
+"2"
 	| aGame aBoard aShip ships oneDice dices numberOfCells cells cards aDeck anotherShip aRepeatCard|
 	cells := OrderedCollection new.
 	cells add: (NormalCell initializeCellOn: 1).
@@ -94,7 +145,7 @@ FiniteCardDeckTest >> testWhenDeckIsEmptyThenADiscardedCardCanBeDrawnAtACardSpaw
 	aRepeatCard := (aGame cardManagerOf: aShip) cardsInHand first.
 
 	aGame executeTurn.
-	aGame playCard: aRepeatCard from: aShip to: anotherShip.
+	aGame playCard: aRepeatCard from: aShip to: anotherShip.	
 	aGame executeTurn.
 	
 	self assert: (aGame shipCardsInHand: aShip) equals: 1.

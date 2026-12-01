@@ -170,9 +170,10 @@ SpaceShipGame >> discard: aCard from: aShip [
 ]
 
 { #category : 'as yet unclassified' }
-SpaceShipGame >> discardACardEffect: aCard [
+SpaceShipGame >> discardActiveCard: aCard [
 	
 	cardManagers do: [ :aCardManager | aCardManager deleteCardsAffecting: aCard ].
+	deck discard: aCard.
  
 ]
 

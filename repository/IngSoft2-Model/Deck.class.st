@@ -2,9 +2,9 @@ Class {
 	#name : 'Deck',
 	#superclass : 'Object',
 	#instVars : [
-		'cardsPerShip',
 		'cardsToPlay',
-		'discardPile'
+		'discardPile',
+		'randomGenerator'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
@@ -13,7 +13,12 @@ Class {
 { #category : 'instance creation' }
 Deck class >> with: someCards [
 
-	^ self new initializeWith: someCards.
+	^ self with: someCards shuffledBy: Random new.
+]
+
+{ #category : 'as yet unclassified' }
+Deck class >> with: someCards shuffledBy: aRandomGenerator [ 
+	^ self new initializeWith: someCards shuffledBy: aRandomGenerator 
 ]
 
 { #category : 'initialization' }
@@ -42,21 +47,16 @@ Deck >> discard: aCard [
 ]
 
 { #category : 'initialization' }
-Deck >> initializeWith: someCards [
-
+Deck >> initializeWith: someCards shuffledBy: aRandomGenerator [ 
 	cardsToPlay := someCards.
-	discardPile := OrderedCollection new.
+	discardPile := OrderedCollection new. 
+	randomGenerator := aRandomGenerator.
 ]
 
 { #category : 'initialization' }
 Deck >> pickCard [
 
-	| cardPicked |
-	cardPicked := cardsToPlay atRandom.
-	
-	cardsToPlay remove: cardPicked.
-
-	^ cardPicked.
+	^ cardsToPlay removeAt: (randomGenerator nextInteger: cardsToPlay size)
 
 ]
 
