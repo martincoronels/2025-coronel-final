@@ -34,19 +34,6 @@ SpaceShipGame class >> completedAtLap: aNumberOfLap with: aBoard and: dices and:
 	^ (self new) initializeWith: aNumberOfLap with: aBoard with: dices with: ships with: aDeck.
 ]
 
-{ #category : 'adding' }
-SpaceShipGame >> addASpecificCard: aCard toShip: aShip [
-
-	| targetCardManager |
-	targetCardManager  := cardManagers detect: [ :aCardManager | aCardManager ship = aShip ]
-		ifNone: [ self error: 'No CardManager found for the given ship.' ].
-	targetCardManager addASpecificCard: aCard.
-
-	
-	
-
-]
-
 { #category : 'as yet unclassified' }
 SpaceShipGame >> advanceTurn [ 
 

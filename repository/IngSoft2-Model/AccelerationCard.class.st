@@ -6,6 +6,13 @@ Class {
 }
 
 { #category : 'testing' }
+AccelerationCard >> applyEffectFrom: aCardOwner to: aCardTarget in: aGame [
+
+	aGame isShipSupposedToPLay: aCardOwner.
+	aGame applyToAllSpaceShips: self.
+]
+
+{ #category : 'testing' }
 AccelerationCard >> effect [
 
 	^ 1
@@ -14,8 +21,7 @@ AccelerationCard >> effect [
 { #category : 'testing' }
 AccelerationCard >> useFrom: aCardOwner to: aCardTarget in: aGame [
 
-	aGame isShipSupposedToPLay: aCardOwner.
-	aGame applyToAllSpaceShips: self.
+	self applyEffectFrom: aCardOwner to: aCardTarget in: aGame.
 	aGame eliminate: self from: aCardOwner.
 	aGame lastPlayedCardWas: self.
 ]

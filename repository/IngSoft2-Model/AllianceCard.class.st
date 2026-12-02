@@ -10,6 +10,14 @@ Class {
 }
 
 { #category : 'testing' }
+AllianceCard >> applyEffectFrom: aCardOwner to: aCardTarget in: aGame [
+
+	aGame isShipSupposedToPLay: aCardOwner.
+	aGame ally: aCardOwner with: aCardTarget.
+	self remember: aCardOwner and: aCardTarget.
+]
+
+{ #category : 'testing' }
 AllianceCard >> disableAllianceIn: aGame [
 	
 	aGame disableAllianceBetween: owner and: target.
@@ -27,9 +35,7 @@ AllianceCard >> remember: aCardOwner and: aCardTarget [
 { #category : 'testing' }
 AllianceCard >> useFrom: aCardOwner to: aCardTarget in: aGame [
 
-	aGame isShipSupposedToPLay: aCardOwner.
-	aGame ally: aCardOwner with: aCardTarget.
-	self remember: aCardOwner and: aCardTarget.
+	self applyEffectFrom: aCardOwner to: aCardTarget in: aGame.
 	aGame eliminate: self from: aCardOwner.
 	aGame lastPlayedCardWas: self.
 ]
