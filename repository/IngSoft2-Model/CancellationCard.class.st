@@ -25,6 +25,6 @@ CancellationCard >> useFrom: aCardOwner to: aCardTarget in: aGame [
 
 	self cancellationWhenCardToCancelIsAAllianceCardOf: aGame.
 	aGame discardActiveCard: cardToCancel.
-	aGame eliminate: self from: aCardOwner.
+	aGame discard: self from: aCardOwner.
 	aGame lastPlayedCardWas: self.
 ]
