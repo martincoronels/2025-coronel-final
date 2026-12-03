@@ -301,3 +301,101 @@ FiniteCardDeckTest >> testWhenDeckIsEmptyThenADiscardedRepeatCardCanBeDrawnAtACa
 	self assert: (aGame shipCardsInHand: anotherShip ) equals: 3.
 
 ]
+
+{ #category : 'tests' }
+FiniteCardDeckTest >> testWhenTheRandomValueFallsInTheAccelerationRangeThenTheDeckHasAccelerationCards [
+"7"
+	| aGame aBoard aShip anotherShip ships oneDice dices numberOfCells cells someProbabilities aCardGenerator aDeck aCard |
+	cells := OrderedCollection new.
+	cells add: (NormalCell initializeCellOn: 1).
+	cells add: (NormalCell initializeCellOn: 2).
+	cells add: (NormalCell initializeCellOn: 3).
+	cells add: (NormalCell initializeCellOn: 4).
+	cells add: (NormalCell initializeCellOn: 5).
+	cells add: (NormalCell initializeCellOn: 6).
+	cells add: (NormalCell initializeCellOn: 7).
+	numberOfCells := 7.
+	aBoard := Board
+		          withATotalNumberOfCellsOf: numberOfCells
+		          whichAre: cells
+		          andAWormHoleBetweenCells: 6
+		          and: 7.
+
+	oneDice := AChargedDice withATotalNumberOfFacesOf: 3.
+	dices := OrderedCollection with: oneDice.
+	aShip := Ship named: 'Venture' withAChargeBasedOn: dices.
+	anotherShip := Ship named: 'Axiom' withAChargeBasedOn: dices.
+	ships := OrderedCollection with: aShip with: anotherShip.
+
+	someProbabilities := Dictionary new
+		                     at: 0.25 put: OverloadCard new;
+		                     at: 0.5 put: AccelerationCard new;
+		                     at: 1 put: AllianceCard new;
+		                     yourself.
+	aCardGenerator := CardGenerator
+		                  basedOn: someProbabilities
+		                  drawnBy: (AChargedRandom alwaysReturning: 0.30).
+	aDeck := Deck withATotalNumberOfCardsOf: 4 generatedWith: aCardGenerator.
+
+	aGame := SpaceShipGame
+		         completedAtLap: 1
+		         with: aBoard
+		         and: dices
+		         and: ships
+		         and: aDeck.
+
+	aCard := (aGame cardManagerOf: aShip) cardsInHand first.
+	aGame playCard: aCard from: aShip to: anotherShip.
+	aGame executeTurn.
+
+	self assert: (aGame positionOf: aShip) equals: 5.
+]
+
+{ #category : 'tests' }
+FiniteCardDeckTest >> testWhenTheRandomValueIsExactlyOnALimitThenTheDeckHasTheNextCard [
+"8"
+	| aGame aBoard aShip anotherShip ships oneDice dices numberOfCells cells someProbabilities aCardGenerator aDeck aCard |
+	cells := OrderedCollection new.
+	cells add: (NormalCell initializeCellOn: 1).
+	cells add: (NormalCell initializeCellOn: 2).
+	cells add: (NormalCell initializeCellOn: 3).
+	cells add: (NormalCell initializeCellOn: 4).
+	cells add: (NormalCell initializeCellOn: 5).
+	cells add: (NormalCell initializeCellOn: 6).
+	cells add: (NormalCell initializeCellOn: 7).
+	numberOfCells := 7.
+	aBoard := Board
+		          withATotalNumberOfCellsOf: numberOfCells
+		          whichAre: cells
+		          andAWormHoleBetweenCells: 6
+		          and: 7.
+
+	oneDice := AChargedDice withATotalNumberOfFacesOf: 3.
+	dices := OrderedCollection with: oneDice.
+	aShip := Ship named: 'Venture' withAChargeBasedOn: dices.
+	anotherShip := Ship named: 'Axiom' withAChargeBasedOn: dices.
+	ships := OrderedCollection with: aShip with: anotherShip.
+
+	someProbabilities := Dictionary new
+		                     at: 0.25 put: OverloadCard new;
+		                     at: 0.5 put: AccelerationCard new;
+		                     at: 1 put: AllianceCard new;
+		                     yourself.
+	aCardGenerator := CardGenerator
+		                  basedOn: someProbabilities
+		                  drawnBy: (AChargedRandom alwaysReturning: 0.25).
+	aDeck := Deck withATotalNumberOfCardsOf: 4 generatedWith: aCardGenerator.
+
+	aGame := SpaceShipGame
+		         completedAtLap: 1
+		         with: aBoard
+		         and: dices
+		         and: ships
+		         and: aDeck.
+
+	aCard := (aGame cardManagerOf: aShip) cardsInHand first.
+	aGame playCard: aCard from: aShip to: anotherShip.
+	aGame executeTurn.
+
+	self assert: (aGame positionOf: aShip) equals: 5.
+]

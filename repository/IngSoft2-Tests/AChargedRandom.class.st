@@ -19,6 +19,11 @@ AChargedRandom >> initializeWith: aValue [
 ]
 
 { #category : 'accessing' }
+AChargedRandom >> next [
+	^ chargedValue 
+]
+
+{ #category : 'accessing' }
 AChargedRandom >> nextInteger: aNumber [
 	^ chargedValue 
 ]
