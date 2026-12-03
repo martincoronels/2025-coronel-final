@@ -45,7 +45,7 @@ CellGenerator >> pickATypeOfCell [
 
 	selectedCell := Cell new.
 	probabilities keys asSortedCollection do: [:key |
-    	(randomValue <= key and: [selectedCell class = Cell]) ifTrue: [
+    	(randomValue < key and: [selectedCell class = Cell]) ifTrue: [
         	selectedCell := (probabilities at: key) deepCopy
     	].
 	].
