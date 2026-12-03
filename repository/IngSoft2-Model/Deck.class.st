@@ -21,6 +21,15 @@ Deck class >> with: someCards shuffledBy: aRandomGenerator [
 	^ self new initializeWith: someCards shuffledBy: aRandomGenerator 
 ]
 
+{ #category : 'as yet unclassified' }
+Deck class >> withATotalNumberOfCardsOf: aNumberOfCards generatedWith: aCardGenerator [
+
+	| cards |
+	cards := OrderedCollection new.
+	aNumberOfCards timesRepeat: [ cards add: aCardGenerator pick ]. 
+	^ self with: cards.
+]
+
 { #category : 'initialization' }
 Deck >> dealCardTo: aCardManager [
 
