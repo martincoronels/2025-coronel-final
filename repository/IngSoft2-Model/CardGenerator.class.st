@@ -33,5 +33,5 @@ CardGenerator >> pick [
 	winningLimit := probabilities keys asSortedCollection
 		                detect: [ :limit | randomValue < limit ].
 
-	^ probabilities at: winningLimit
+	^ (probabilities at: winningLimit) deepCopy.
 ]
