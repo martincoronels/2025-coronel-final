@@ -30,4 +30,5 @@ NitroCard >> useFrom: aCardOwner to: aCardTarget in: aGame [
 
 	numberOfTurns := 0.
 	aGame applyACardEffect: self to: aCardTarget.
+	aGame discard: self from: aCardOwner.
 ]
