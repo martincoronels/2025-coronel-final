@@ -412,13 +412,10 @@ SpaceShipGame >> start [
 SpaceShipGame >> throwDiceFor: aShip [
 
 	| resultOfTheThrow throwModified |
-	
 	resultOfTheThrow := (dices collect: [ :dice | dice beThrown ]) sum.
-	lastDiceThrow := resultOfTheThrow.
-	
 	throwModified := self modifyThrowFor: aShip.
-	
-	self move: aShip by: resultOfTheThrow + throwModified .
+	lastDiceThrow := resultOfTheThrow + throwModified.
+	self move: aShip by: lastDiceThrow
 ]
 
 { #category : 'as yet unclassified' }
