@@ -237,6 +237,12 @@ SpaceShipGame >> isAnAlly: aShip of: anotherShip [
 ]
 
 { #category : 'as yet unclassified' }
+SpaceShipGame >> isAnyShipAffectedBy: aCard [
+
+	^ cardManagers anySatisfy: [ :aCardManager | aCardManager isAffectedBy: aCard ]
+]
+
+{ #category : 'as yet unclassified' }
 SpaceShipGame >> isShipSupposedToPLay: aShip [
 
 	aShip = (ships at: shipSupposedToPlay ) ifFalse: [ Error signal: 'You can only play this card when its your turn' ]

@@ -84,6 +84,12 @@ CardManager >> initializeOf: aShip with: aDeck [
 	self giveInitialCardsFrom: aDeck.
 ]
 
+{ #category : 'initialization' }
+CardManager >> isAffectedBy: aCard [
+
+	^ cardsAffecting includes: aCard.
+]
+
 { #category : 'as yet unclassified' }
 CardManager >> pickACard: aDeck [
 

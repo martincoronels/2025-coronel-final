@@ -10,3 +10,9 @@ Card >> disableAllianceIn: aGame [
 	
 	^ self.
 ]
+
+{ #category : 'testing' }
+Card >> isActiveIn: aGame [
+
+	^ aGame isAnyShipAffectedBy: self
+]
