@@ -26,6 +26,12 @@ AllianceCard >> disableAllianceIn: aGame [
 ]
 
 { #category : 'testing' }
+AllianceCard >> isActiveIn: aGame [
+
+	^ (aGame alliesOf: owner) includes: target
+]
+
+{ #category : 'testing' }
 AllianceCard >> remember: aCardOwner and: aCardTarget [
 
 	owner := aCardOwner.
