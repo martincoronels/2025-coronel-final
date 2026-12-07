@@ -137,7 +137,7 @@ CellGeneratorTest >> testWhenACellIsGeneratedThenItIsReturnedAndAShipCanEnter [
 	"aCellGenerator := CellGenerator new."
 	aCellGenerator := CellGenerator basedOn: someProbabilites.
 
-	aCell := aCellGenerator pickATypeOfCell.
+	aCell := aCellGenerator pick.
 	aCell enters: aShip.
 
 	self assert: (aCell includes: aShip) equals: true
@@ -175,7 +175,7 @@ CellGeneratorTest >> testWhenACellIsGeneratedThenItIsReturnedAndAShipCanLeave [
 	"aCellGenerator := CellGenerator new."
 	aCellGenerator := CellGenerator basedOn: someProbabilites.
 
-	aCell := aCellGenerator pickATypeOfCell.
+	aCell := aCellGenerator pick.
 	aCell enters: aShip.
 	aCell leaves: aShip.
 

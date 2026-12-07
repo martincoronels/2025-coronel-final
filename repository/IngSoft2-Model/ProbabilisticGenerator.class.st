@@ -1,5 +1,5 @@
 Class {
-	#name : 'CardGenerator',
+	#name : 'ProbabilisticGenerator',
 	#superclass : 'Object',
 	#instVars : [
 		'probabilities',
@@ -10,23 +10,23 @@ Class {
 }
 
 { #category : 'as yet unclassified' }
-CardGenerator class >> basedOn: someProbabilities [
+ProbabilisticGenerator class >> basedOn: someProbabilities [
 	^ self new initializeBasedOn: someProbabilities drawnBy: Random new.
 ]
 
 { #category : 'as yet unclassified' }
-CardGenerator class >> basedOn: someProbabilities drawnBy: aRandomGenerator [ 
+ProbabilisticGenerator class >> basedOn: someProbabilities drawnBy: aRandomGenerator [ 
 	^ self new initializeBasedOn: someProbabilities drawnBy: aRandomGenerator.
 ]
 
 { #category : 'initialization' }
-CardGenerator >> initializeBasedOn: someProbabilities drawnBy: aRandomGenerator [ 
+ProbabilisticGenerator >> initializeBasedOn: someProbabilities drawnBy: aRandomGenerator [ 
 	probabilities := someProbabilities.
 	randomGenerator := aRandomGenerator.
 ]
 
 { #category : 'as yet unclassified' }
-CardGenerator >> pick [
+ProbabilisticGenerator >> pick [
 
 	| randomValue winningLimit |
 	randomValue := randomGenerator next.

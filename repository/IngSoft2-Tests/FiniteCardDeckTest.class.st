@@ -33,7 +33,7 @@ FiniteCardDeckTest >> testWhenADeckIsGeneratedThenTheCardOfAShipIsNotInTheHandOf
 	someProbabilities := Dictionary new
 		                     at: 1 put: OverloadCard new;
 		                     yourself.
-	aCardGenerator := CardGenerator basedOn: someProbabilities.
+	aCardGenerator := ProbabilisticGenerator basedOn: someProbabilities.
 	aDeck := Deck withATotalNumberOfCardsOf: 4 generatedWith: aCardGenerator.
 
 	aGame := SpaceShipGame
@@ -76,7 +76,7 @@ FiniteCardDeckTest >> testWhenADeckIsGeneratedWithFiveCardsThenOnlyFiveCardsCanB
 	someProbabilities := Dictionary new
 		                     at: 1 put: OverloadCard new;
 		                     yourself.
-	aCardGenerator := CardGenerator basedOn: someProbabilities.
+	aCardGenerator := ProbabilisticGenerator basedOn: someProbabilities.
 	aDeck := Deck withATotalNumberOfCardsOf: 5 generatedWith: aCardGenerator.
 
 	aGame := SpaceShipGame
@@ -375,7 +375,7 @@ FiniteCardDeckTest >> testWhenTheRandomValueFallsInTheAccelerationRangeThenTheDe
 		                     at: 0.5 put: AccelerationCard new;
 		                     at: 1 put: AllianceCard new;
 		                     yourself.
-	aCardGenerator := CardGenerator
+	aCardGenerator := ProbabilisticGenerator
 		                  basedOn: someProbabilities
 		                  drawnBy: (AChargedRandom alwaysReturning: 0.30).
 	aDeck := Deck withATotalNumberOfCardsOf: 4 generatedWith: aCardGenerator.
@@ -424,7 +424,7 @@ FiniteCardDeckTest >> testWhenTheRandomValueIsExactlyOnALimitThenTheDeckHasTheNe
 		                     at: 0.5 put: AccelerationCard new;
 		                     at: 1 put: AllianceCard new;
 		                     yourself.
-	aCardGenerator := CardGenerator
+	aCardGenerator := ProbabilisticGenerator
 		                  basedOn: someProbabilities
 		                  drawnBy: (AChargedRandom alwaysReturning: 0.25).
 	aDeck := Deck withATotalNumberOfCardsOf: 4 generatedWith: aCardGenerator.
