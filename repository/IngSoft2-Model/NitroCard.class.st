@@ -6,8 +6,15 @@ Class {
 }
 
 { #category : 'testing' }
-NitroCard >> useFrom: aCardOwner to: aCardTarget in: aGame [
+NitroCard >> applyEffectFrom: aCardOwner to: aCardTarget in: aGame [
 
 	aGame applyACardEffect: NitroEffect new to: aCardTarget.
+]
+
+{ #category : 'testing' }
+NitroCard >> useFrom: aCardOwner to: aCardTarget in: aGame [
+
+	self applyEffectFrom: aCardOwner to: aCardTarget in: aGame.
 	aGame discard: self from: aCardOwner.
+	aGame lastPlayedCardWas: self.
 ]
