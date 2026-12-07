@@ -6,6 +6,13 @@ Class {
 }
 
 { #category : 'as yet unclassified' }
+OverloadCard >> applyEffectFrom: aCardOwner to: aCardTarget in: aGame [
+
+	aGame isShipSupposedToPLay: aCardOwner.
+	aGame applyACardEffect: self to: aCardTarget.
+]
+
+{ #category : 'as yet unclassified' }
 OverloadCard >> effect [
 
 	^ -2.
@@ -14,8 +21,7 @@ OverloadCard >> effect [
 { #category : 'as yet unclassified' }
 OverloadCard >> useFrom: aCardOwner to: aCardTarget in: aGame [
 
-	aGame isShipSupposedToPLay: aCardOwner.
-	aGame applyACardEffect: self to: aCardTarget.
+	self applyEffectFrom: aCardOwner to: aCardTarget in: aGame.
 	aGame eliminate: self from: aCardOwner.
 	aGame lastPlayedCardWas: self.
 ]

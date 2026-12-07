@@ -3,7 +3,8 @@ Class {
 	#superclass : 'Object',
 	#instVars : [
 		'numberOfFacesOfTheDice',
-		'cards'
+		'cards',
+		'discardPile'
 	],
 	#category : 'IngSoft2-Tests',
 	#package : 'IngSoft2-Tests'
@@ -31,9 +32,30 @@ AChargedDeck class >> cards: aBlockCollection withNShips: times [
 ]
 
 { #category : 'initialization' }
+AChargedDeck >> dealCardTo: aCardManager [
+
+	cards ifNotEmpty: [
+        aCardManager addASpecificCard: (self pickCard)
+    ].
+
+
+
+]
+
+{ #category : 'initialization' }
+AChargedDeck >> discard: aCard [
+
+    discardPile add: aCard.
+
+
+
+]
+
+{ #category : 'initialization' }
 AChargedDeck >> initializeWith: someCards [
 
 	cards:= someCards .
+	discardPile := OrderedCollection new.
 ]
 
 { #category : 'initialization' }

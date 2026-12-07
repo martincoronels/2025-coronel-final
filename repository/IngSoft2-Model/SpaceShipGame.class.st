@@ -25,26 +25,13 @@ Class {
 { #category : 'as yet unclassified' }
 SpaceShipGame class >> completedAtLap: aNumberOfLap with: aBoard and: dices and: ships [ 
 	
-	^ (self new) initializeWith: aNumberOfLap with: aBoard with: dices with: ships with: (Deck with: (OrderedCollection with: '')).
+	^ (self new) initializeWith: aNumberOfLap with: aBoard with: dices with: ships with: (Deck with: OrderedCollection new).
 ]
 
 { #category : 'as yet unclassified' }
 SpaceShipGame class >> completedAtLap: aNumberOfLap with: aBoard and: dices and: ships and: aDeck [
 	
 	^ (self new) initializeWith: aNumberOfLap with: aBoard with: dices with: ships with: aDeck.
-]
-
-{ #category : 'adding' }
-SpaceShipGame >> addASpecificCard: aCard toShip: aShip [
-
-	| targetCardManager |
-	targetCardManager  := cardManagers detect: [ :aCardManager | aCardManager ship = aShip ]
-		ifNone: [ self error: 'No CardManager found for the given ship.' ].
-	targetCardManager addASpecificCard: aCard.
-
-	
-	
-
 ]
 
 { #category : 'as yet unclassified' }
@@ -162,10 +149,18 @@ SpaceShipGame >> disableAllianceBetween: aShip and: anotherShip [
 
 ]
 
+{ #category : 'accessing' }
+SpaceShipGame >> discard: aCard from: aShip [
+
+    self eliminate: aCard from: aShip.
+    deck discard: aCard.
+]
+
 { #category : 'as yet unclassified' }
-SpaceShipGame >> discardACardEffect: aCard [
+SpaceShipGame >> discardActiveCard: aCard [
 	
 	cardManagers do: [ :aCardManager | aCardManager deleteCardsAffecting: aCard ].
+	deck discard: aCard.
  
 ]
 
@@ -177,6 +172,7 @@ SpaceShipGame >> eliminate: aCard from: aShip [
 	cardManagerShip := self cardManagerOf: aShip.
 
 	cardManagerShip deleteASpecificCard: aCard.
+	
 
 ]
 
@@ -336,6 +332,7 @@ SpaceShipGame >> playCard: aCard from: aShip to: anotherShip [
 	aCardTarget := ships detect: [ :ship | ship = anotherShip ].
 	self check: aShip has: aCard.
 	aCard useFrom: aCardOwner to: aCardTarget in: self.
+	
 ]
 
 { #category : 'as yet unclassified' }

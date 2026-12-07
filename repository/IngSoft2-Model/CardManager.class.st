@@ -87,7 +87,7 @@ CardManager >> initializeOf: aShip with: aDeck [
 { #category : 'as yet unclassified' }
 CardManager >> pickACard: aDeck [
 
-	cardsInHand add: (aDeck pickCard).
+	aDeck dealCardTo: self.
 ]
 
 { #category : 'initialization' }

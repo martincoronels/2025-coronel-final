@@ -9,6 +9,13 @@ Class {
 }
 
 { #category : 'testing' }
+CancellationCard >> applyEffectFrom: aCardOwner to: aCardTarget in: aGame [
+
+	self cancellationWhenCardToCancelIsAAllianceCardOf: aGame.
+	aGame discardActiveCard: cardToCancel.
+]
+
+{ #category : 'testing' }
 CancellationCard >> cancellationWhenCardToCancelIsAAllianceCardOf: aGame [
 
 	cardToCancel disableAllianceIn: aGame.
@@ -23,8 +30,7 @@ CancellationCard >> selectedCard: aCard [
 { #category : 'testing' }
 CancellationCard >> useFrom: aCardOwner to: aCardTarget in: aGame [
 
-	self cancellationWhenCardToCancelIsAAllianceCardOf: aGame.
-	aGame discardACardEffect: cardToCancel.
-	aGame eliminate: self from: aCardOwner.
+	self applyEffectFrom: aCardOwner to: aCardTarget in: aGame.
+	aGame discard: self from: aCardOwner.
 	aGame lastPlayedCardWas: self.
 ]

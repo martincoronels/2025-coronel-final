@@ -11,9 +11,8 @@ ReDoCard >> useFrom: aCardOwner to: aCardTarget in: aGame [
 	| lastCardPlayed |
 	
 	lastCardPlayed := self wasACardPreviouslyPlayedIn: aGame.
-	aGame addASpecificCard: lastCardPlayed toShip: aCardOwner.
-	aGame playCard: lastCardPlayed from: aCardOwner to: aCardTarget.
-	aGame eliminate: self from: aCardOwner.
+	lastCardPlayed applyEffectFrom: aCardOwner to: aCardTarget in: aGame.
+	aGame discard: self from: aCardOwner.
 ]
 
 { #category : 'testing' }
