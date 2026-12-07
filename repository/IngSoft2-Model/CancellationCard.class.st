@@ -11,6 +11,7 @@ Class {
 { #category : 'testing' }
 CancellationCard >> applyEffectFrom: aCardOwner to: aCardTarget in: aGame [
 
+	self checkCardToCancelIsActiveIn: aGame.
 	self cancellationWhenCardToCancelIsAAllianceCardOf: aGame.
 	aGame discardActiveCard: cardToCancel.
 ]
