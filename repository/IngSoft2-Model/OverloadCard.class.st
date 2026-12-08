@@ -19,12 +19,6 @@ OverloadCard >> effect [
 ]
 
 { #category : 'as yet unclassified' }
-OverloadCard >> shipRanOutOfFuelIn: aGame [
-
-	^ self
-]
-
-{ #category : 'as yet unclassified' }
 OverloadCard >> useFrom: aCardOwner to: aCardTarget in: aGame [
 
 	self applyEffectFrom: aCardOwner to: aCardTarget in: aGame.

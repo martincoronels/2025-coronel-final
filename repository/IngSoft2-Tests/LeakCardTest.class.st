@@ -62,6 +62,53 @@ LeakCardTest >> testWhenAShipAffectedByALeakCardAndANitroCardRunsOutOfFuelThenOn
 ]
 
 { #category : 'tests' }
+LeakCardTest >> testWhenAShipAffectedByALeakCardAndAnAccelerationCardRunsOutOfFuelThenOnlyTheLeakCardEnds [
+"8"
+	| ships aShip aBoard oneDice dices aBigDice bigDices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard anAccelerationCard |
+	numberOfCells := 20.
+	someProbabilities := Dictionary new
+		                     at: 1
+		                     put: (NormalCell initializeCellOn: numberOfCells);
+		                     yourself.
+	aCellGenerator := CellGenerator basedOn: someProbabilities.
+
+	aBoard := Board
+		          withATotalNumberOfCellsOf: numberOfCells
+		          generatedWith: aCellGenerator
+		          andAWormHoleBetweenCells: 18
+		          and: 19.
+
+	oneDice := AChargedDice withATotalNumberOfFacesOf: 3.
+	dices := OrderedCollection with: oneDice.
+	aBigDice := AChargedDice withATotalNumberOfFacesOf: 10.
+	bigDices := OrderedCollection with: aBigDice.
+
+	aShip := Ship named: 'Venture' withAChargeBasedOn: bigDices.
+	anotherShip := Ship named: 'Zorgons Ship' withAChargeBasedOn: dices.
+
+	ships := OrderedCollection with: aShip.
+	ships add: anotherShip.
+
+	aLeakCard := LeakCard new.
+	anAccelerationCard := AccelerationCard new.
+	cards := OrderedCollection with: aLeakCard with: anAccelerationCard.
+	aDeck := Deck with: cards.
+
+	aGame := SpaceShipGame
+		         completedAtLap: 1
+		         with: aBoard
+		         and: dices
+		         and: ships
+		         and: aDeck.
+
+	aGame playCard: aLeakCard from: aShip to: anotherShip.
+	aGame playCard: anAccelerationCard from: aShip to: anotherShip.
+	6 timesRepeat: [ aGame executeTurn ].
+
+	self assert: (aGame positionOf: anotherShip) equals: 5
+]
+
+{ #category : 'tests' }
 LeakCardTest >> testWhenAShipAffectedByALeakCardAndAnOverloadCardRunsOutOfFuelThenOnlyTheLeakCardEnds [
 "6"
 	| ships aShip aBoard oneDice dices aBigDice bigDices aSmallDice smallDices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard anOverloadCard |

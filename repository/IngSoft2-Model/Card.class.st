@@ -21,3 +21,9 @@ Card >> isActiveIn: aGame [
 
 	^ aGame isAnyShipAffectedBy: self
 ]
+
+{ #category : 'testing' }
+Card >> shipRanOutOfFuelIn: aGame [
+
+	^ self
+]
