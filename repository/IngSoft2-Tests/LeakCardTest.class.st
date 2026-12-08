@@ -15,6 +15,102 @@ LeakCardTest >> should: anErrorBlock raise: anErrorClass withMessageText: errorM
 ]
 
 { #category : 'tests' }
+LeakCardTest >> testWhenAShipAffectedByALeakCardAndANitroCardRunsOutOfFuelThenOnlyTheLeakCardEnds [
+"7"
+	| ships aShip aBoard oneDice dices aBigDice bigDices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard aNitroCard |
+	numberOfCells := 20.
+	someProbabilities := Dictionary new
+		                     at: 1
+		                     put: (NormalCell initializeCellOn: numberOfCells);
+		                     yourself.
+	aCellGenerator := CellGenerator basedOn: someProbabilities.
+
+	aBoard := Board
+		          withATotalNumberOfCellsOf: numberOfCells
+		          generatedWith: aCellGenerator
+		          andAWormHoleBetweenCells: 18
+		          and: 19.
+
+	oneDice := AChargedDice withATotalNumberOfFacesOf: 4.
+	dices := OrderedCollection with: oneDice.
+	aBigDice := AChargedDice withATotalNumberOfFacesOf: 10.
+	bigDices := OrderedCollection with: aBigDice.
+
+	aShip := Ship named: 'Venture' withAChargeBasedOn: bigDices.
+	anotherShip := Ship named: 'Zorgons Ship' withAChargeBasedOn: dices.
+
+	ships := OrderedCollection with: aShip.
+	ships add: anotherShip.
+
+	aLeakCard := LeakCard new.
+	aNitroCard := NitroCard new.
+	cards := OrderedCollection with: aLeakCard with: aNitroCard.
+	aDeck := Deck with: cards.
+
+	aGame := SpaceShipGame
+		         completedAtLap: 1
+		         with: aBoard
+		         and: dices
+		         and: ships
+		         and: aDeck.
+
+	aGame playCard: aLeakCard from: aShip to: anotherShip.
+	aGame playCard: aNitroCard from: aShip to: anotherShip.
+	6 timesRepeat: [ aGame executeTurn ].
+
+	self assert: (aGame positionOf: anotherShip) equals: 8
+]
+
+{ #category : 'tests' }
+LeakCardTest >> testWhenAShipAffectedByALeakCardAndAnOverloadCardRunsOutOfFuelThenOnlyTheLeakCardEnds [
+"6"
+	| ships aShip aBoard oneDice dices aBigDice bigDices aSmallDice smallDices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard anOverloadCard |
+	numberOfCells := 20.
+	someProbabilities := Dictionary new
+		                     at: 1
+		                     put: (NormalCell initializeCellOn: numberOfCells);
+		                     yourself.
+	aCellGenerator := CellGenerator basedOn: someProbabilities.
+
+	aBoard := Board
+		          withATotalNumberOfCellsOf: numberOfCells
+		          generatedWith: aCellGenerator
+		          andAWormHoleBetweenCells: 18
+		          and: 19.
+
+	oneDice := AChargedDice withATotalNumberOfFacesOf: 3.
+	dices := OrderedCollection with: oneDice.
+	aBigDice := AChargedDice withATotalNumberOfFacesOf: 10.
+	bigDices := OrderedCollection with: aBigDice.
+	aSmallDice := AChargedDice withATotalNumberOfFacesOf: 1.
+	smallDices := OrderedCollection with: aSmallDice.
+
+	aShip := Ship named: 'Venture' withAChargeBasedOn: bigDices.
+	anotherShip := Ship named: 'Zorgons Ship' withAChargeBasedOn: smallDices.
+
+	ships := OrderedCollection with: aShip.
+	ships add: anotherShip.
+
+	aLeakCard := LeakCard new.
+	anOverloadCard := OverloadCard new.
+	cards := OrderedCollection with: aLeakCard with: anOverloadCard.
+	aDeck := Deck with: cards.
+
+	aGame := SpaceShipGame
+		         completedAtLap: 1
+		         with: aBoard
+		         and: dices
+		         and: ships
+		         and: aDeck.
+
+	aGame playCard: aLeakCard from: aShip to: anotherShip.
+	aGame playCard: anOverloadCard from: aShip to: anotherShip.
+	6 timesRepeat: [ aGame executeTurn ].
+
+	self assert: (aGame positionOf: anotherShip) equals: 2
+]
+
+{ #category : 'tests' }
 LeakCardTest >> testWhenAShipAffectedByALeakCardRunsOutOfFuelThenItsFuelConsumptionIsNoLongerDoubled [
 "4"
 	| ships aShip aBoard oneDice dices aBigDice bigDices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard |

@@ -27,3 +27,9 @@ NitroEffect >> initialize [
 
 	numberOfThrows := 0
 ]
+
+{ #category : 'initialization' }
+NitroEffect >> shipRanOutOfFuelIn: aGame [
+
+	^ self
+]
