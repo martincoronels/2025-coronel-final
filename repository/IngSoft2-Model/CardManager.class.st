@@ -107,3 +107,9 @@ CardManager >> ship [
 
 	^ ship 
 ]
+
+{ #category : 'initialization' }
+CardManager >> shipRanOutOfFuelIn: aGame [
+
+	cardsAffecting do: [ :card | card shipRanOutOfFuelIn: aGame ]
+]

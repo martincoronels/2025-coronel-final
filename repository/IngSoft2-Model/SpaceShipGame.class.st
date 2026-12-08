@@ -308,6 +308,7 @@ SpaceShipGame >> penalize: aShip withTurns: numberOfTurns [
 	self isAPositiveInteger: numberOfTurns.
 	penalties at: (aShip name) put: (penalties at: (aShip name) ifAbsent: [ 0 ]) + numberOfTurns.
 	self returnToInitialPosition: aShip.
+	(self cardManagerOf: aShip) shipRanOutOfFuelIn: self.
 
 ]
 

@@ -27,6 +27,12 @@ LeakCard >> effect [
 ]
 
 { #category : 'testing' }
+LeakCard >> shipRanOutOfFuelIn: aGame [
+
+	aGame discardActiveCard: self
+]
+
+{ #category : 'testing' }
 LeakCard >> useFrom: aCardOwner to: aCardTarget in: aGame [
 
 	self applyEffectFrom: aCardOwner to: aCardTarget in: aGame. 
