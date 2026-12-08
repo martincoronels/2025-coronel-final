@@ -526,6 +526,58 @@ LeakCardTest >> testWhenAShipUsesAReDoCardAfterALeakCardThenTheChosenShipsFuelCo
 ]
 
 { #category : 'tests' }
+LeakCardTest >> testWhenAShipUsesCancellationCardOnALeakCardThenItsFuelConsumptionIsNoLongerDoubled [
+"14"
+	| ships aShip aBoard oneDice dices aBigDice bigDices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard aCancellationCard |
+	numberOfCells := 10.
+	someProbabilities := Dictionary new
+		                     at: 1
+		                     put: (NormalCell initializeCellOn: numberOfCells);
+		                     yourself.
+	aCellGenerator := CellGenerator basedOn: someProbabilities.
+
+	aBoard := Board
+		          withATotalNumberOfCellsOf: numberOfCells
+		          generatedWith: aCellGenerator
+		          andAWormHoleBetweenCells: 7
+		          and: 9.
+
+	oneDice := AChargedDice withATotalNumberOfFacesOf: 3.
+	dices := OrderedCollection with: oneDice.
+	aBigDice := AChargedDice withATotalNumberOfFacesOf: 10.
+	bigDices := OrderedCollection with: aBigDice.
+
+	aShip := Ship named: 'Venture' withAChargeBasedOn: bigDices.
+	anotherShip := Ship named: 'Zorgons Ship' withAChargeBasedOn: bigDices.
+
+	ships := OrderedCollection with: aShip.
+	ships add: anotherShip.
+
+	aLeakCard := LeakCard new.
+	aCancellationCard := CancellationCard new.
+	cards := OrderedCollection
+		         with: aLeakCard
+		         with: OverloadCard new
+		         with: aCancellationCard
+		         with: OverloadCard new.
+	aDeck := Deck with: cards shuffledBy: (AChargedRandom alwaysReturning: 1).
+
+	aGame := SpaceShipGame
+		         completedAtLap: 1
+		         with: aBoard
+		         and: dices
+		         and: ships
+		         and: aDeck.
+
+	aGame playCard: aLeakCard from: aShip to: anotherShip.
+	aCancellationCard selectedCard: aLeakCard.
+	aGame playCard: aCancellationCard from: anotherShip to: aShip.
+	2 timesRepeat: [ aGame executeTurn ].
+
+	self assert: (aGame currentFuelFor: anotherShip) equals: 17
+]
+
+{ #category : 'tests' }
 LeakCardTest >> testWhenAnAllyLendsFuelToAShipAffectedByALeakCardThenTheAllyPaysTheDoubledConsumption [
 "10"
 	| ships aShip aBoard oneDice dices aBigDice bigDices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard anAllianceCard |
@@ -617,4 +669,52 @@ LeakCardTest >> testWhenAnAllyLendsFuelToAShipAffectedByALeakCardThenTheLeakCard
 	2 timesRepeat: [ aGame executeTurn ].
 
 	self assert: (aGame isAnyShipAffectedBy: aLeakCard)
+]
+
+{ #category : 'tests' }
+LeakCardTest >> testWhenDeckIsEmptyThenAnExpiredLeakCardCanBeDrawnAtACardSpawnerCell [
+"15"
+	| ships aShip aBoard oneDice dices aBigDice bigDices aGame anotherShip numberOfCells cells cards aDeck aLeakCard |
+	cells := OrderedCollection new.
+	cells add: (NormalCell initializeCellOn: 1).
+	cells add: (CardSpawnerCell initializeCellOn: 2).
+	cells add: (NormalCell initializeCellOn: 3).
+	cells add: (NormalCell initializeCellOn: 4).
+	cells add: (NormalCell initializeCellOn: 5).
+	cells add: (NormalCell initializeCellOn: 6).
+	cells add: (NormalCell initializeCellOn: 7).
+	numberOfCells := 7.
+
+	aBoard := Board
+		          withATotalNumberOfCellsOf: numberOfCells
+		          whichAre: cells
+		          andAWormHoleBetweenCells: 6
+		          and: 7.
+
+	oneDice := AChargedDice withATotalNumberOfFacesOf: 1.
+	dices := OrderedCollection with: oneDice.
+	aBigDice := AChargedDice withATotalNumberOfFacesOf: 10.
+	bigDices := OrderedCollection with: aBigDice.
+
+	aShip := Ship named: 'Venture' withAChargeBasedOn: bigDices.
+	anotherShip := Ship named: 'Zorgons Ship' withAChargeBasedOn: dices.
+
+	ships := OrderedCollection with: aShip.
+	ships add: anotherShip.
+
+	aLeakCard := LeakCard new.
+	cards := OrderedCollection with: aLeakCard.
+	aDeck := Deck with: cards.
+
+	aGame := SpaceShipGame
+		         completedAtLap: 1
+		         with: aBoard
+		         and: dices
+		         and: ships
+		         and: aDeck.
+
+	aGame playCard: aLeakCard from: aShip to: anotherShip.
+	6 timesRepeat: [ aGame executeTurn ].
+
+	self assert: ((aGame cardManagerOf: anotherShip) hasInHand: aLeakCard)
 ]
