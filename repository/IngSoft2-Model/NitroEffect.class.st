@@ -9,6 +9,12 @@ Class {
 }
 
 { #category : 'initialization' }
+NitroEffect >> consumptionFactor [ 
+
+	^ 1
+]
+
+{ #category : 'initialization' }
 NitroEffect >> effect [
 
 	numberOfThrows := numberOfThrows + 1.
@@ -20,4 +26,10 @@ NitroEffect >> effect [
 NitroEffect >> initialize [
 
 	numberOfThrows := 0
+]
+
+{ #category : 'initialization' }
+NitroEffect >> shipRanOutOfFuelIn: aGame [
+
+	^ self
 ]

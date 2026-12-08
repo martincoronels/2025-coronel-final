@@ -47,6 +47,12 @@ CardManager >> cardsInHand [
 	^ cardsInHand 
 ]
 
+{ #category : 'initialization' }
+CardManager >> consumptionFactor [
+
+	^ cardsAffecting inject: 1 into: [ :factor :card | factor * card consumptionFactor ]
+]
+
 { #category : 'adding' }
 CardManager >> deleteASpecificCard: aCard [
 
@@ -100,4 +106,10 @@ CardManager >> pickACard: aDeck [
 CardManager >> ship [
 
 	^ ship 
+]
+
+{ #category : 'initialization' }
+CardManager >> shipRanOutOfFuelIn: aGame [
+
+	cardsAffecting copy do: [ :card | card shipRanOutOfFuelIn: aGame ]
 ]

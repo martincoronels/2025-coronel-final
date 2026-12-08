@@ -113,6 +113,12 @@ SpaceShipGame >> check: aShip has: aCard [
 			'Ship cannot throw this card because it does not have this' ].
 ]
 
+{ #category : 'accessing' }
+SpaceShipGame >> consumptionFactorFor: aShip [
+
+	^ (self cardManagerOf: aShip) consumptionFactor
+]
+
 { #category : 'as yet unclassified' }
 SpaceShipGame >> currentFuelFor: aShip [
 
@@ -279,7 +285,7 @@ SpaceShipGame >> move: aShip by: steps [
 	totalSteps := (self positionOf: aShip) + steps.
 	targetPosition := self calculateTargetPositionFor: totalSteps.
 
-	aConsumption := steps abs.
+	aConsumption := steps abs * (self consumptionFactorFor: aShip).
 	(aShip currentFuel > aConsumption)
 	ifTrue: [
 		self move: aShip to: targetPosition andConsume: aConsumption ]
@@ -302,6 +308,7 @@ SpaceShipGame >> penalize: aShip withTurns: numberOfTurns [
 	self isAPositiveInteger: numberOfTurns.
 	penalties at: (aShip name) put: (penalties at: (aShip name) ifAbsent: [ 0 ]) + numberOfTurns.
 	self returnToInitialPosition: aShip.
+	(self cardManagerOf: aShip) shipRanOutOfFuelIn: self.
 
 ]
 
