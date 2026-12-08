@@ -8,8 +8,9 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'testing' }
-NitroEffect >> consumptionFactor [
+{ #category : 'initialization' }
+NitroEffect >> consumptionFactor [ 
+
 	^ 1
 ]
 
