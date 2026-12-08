@@ -12,6 +12,12 @@ NitroCard >> applyEffectFrom: aCardOwner to: aCardTarget in: aGame [
 ]
 
 { #category : 'testing' }
+NitroCard >> consumptionFactor [ 
+
+	^ 1
+]
+
+{ #category : 'testing' }
 NitroCard >> useFrom: aCardOwner to: aCardTarget in: aGame [
 
 	self applyEffectFrom: aCardOwner to: aCardTarget in: aGame.

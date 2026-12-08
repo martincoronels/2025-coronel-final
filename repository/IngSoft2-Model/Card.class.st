@@ -6,6 +6,11 @@ Class {
 }
 
 { #category : 'testing' }
+Card >> consumptionFactor [ 
+	^ 1.
+]
+
+{ #category : 'testing' }
 Card >> disableAllianceIn: aGame [
 	
 	^ self.

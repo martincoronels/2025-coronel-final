@@ -47,6 +47,12 @@ CardManager >> cardsInHand [
 	^ cardsInHand 
 ]
 
+{ #category : 'initialization' }
+CardManager >> consumptionFactor [
+
+	^ cardsAffecting inject: 1 into: [ :factor :card | factor * card consumptionFactor ]
+]
+
 { #category : 'adding' }
 CardManager >> deleteASpecificCard: aCard [
 
