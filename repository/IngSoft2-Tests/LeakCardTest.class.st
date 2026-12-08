@@ -381,3 +381,52 @@ LeakCardTest >> testWhenAShipUsesALeakCardWhenItsNotHisTurnThenIsInvalid [
 		raise: Error
 		withMessageText: 'You can only play this card when its your turn'
 ]
+
+{ #category : 'tests' }
+LeakCardTest >> testWhenAShipUsesAReDoCardAfterALeakCardThenTheChosenShipsFuelConsumptionIsDoubled [
+"9"
+	| ships aShip aBoard oneDice dices aBigDice bigDices aGame anotherShip aThirdShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard aReDoCard |
+	numberOfCells := 10.
+	someProbabilities := Dictionary new
+		                     at: 1
+		                     put: (NormalCell initializeCellOn: numberOfCells);
+		                     yourself.
+	aCellGenerator := CellGenerator basedOn: someProbabilities.
+
+	aBoard := Board
+		          withATotalNumberOfCellsOf: numberOfCells
+		          generatedWith: aCellGenerator
+		          andAWormHoleBetweenCells: 7
+		          and: 9.
+
+	oneDice := AChargedDice withATotalNumberOfFacesOf: 3.
+	dices := OrderedCollection with: oneDice.
+	aBigDice := AChargedDice withATotalNumberOfFacesOf: 10.
+	bigDices := OrderedCollection with: aBigDice.
+
+	aShip := Ship named: 'Venture' withAChargeBasedOn: bigDices.
+	anotherShip := Ship named: 'Zorgons Ship' withAChargeBasedOn: bigDices.
+	aThirdShip := Ship named: 'Axiom' withAChargeBasedOn: bigDices.
+
+	ships := OrderedCollection with: aShip.
+	ships add: anotherShip.
+	ships add: aThirdShip.
+
+	aLeakCard := LeakCard new.
+	aReDoCard := ReDoCard new.
+	cards := OrderedCollection with: aLeakCard with: aReDoCard.
+	aDeck := Deck with: cards.
+
+	aGame := SpaceShipGame
+		         completedAtLap: 1
+		         with: aBoard
+		         and: dices
+		         and: ships
+		         and: aDeck.
+
+	aGame playCard: aLeakCard from: aShip to: anotherShip.
+	aGame playCard: aReDoCard from: aShip to: aThirdShip.
+	3 timesRepeat: [ aGame executeTurn ].
+
+	self assert: (aGame currentFuelFor: aThirdShip) equals: 14
+]
