@@ -6,9 +6,7 @@ Class {
 }
 
 { #category : 'testing' }
-PermanentCard >> useFrom: aCardOwner to: aCardTarget in: aGame [
+PermanentCard >> leaveTheHandOf: aCardOwner in: aGame [
 
-	self applyEffectFrom: aCardOwner to: aCardTarget in: aGame.
-	aGame eliminate: self from: aCardOwner.
-	aGame lastPlayedCardWas: self
+	aGame eliminate: self from: aCardOwner
 ]

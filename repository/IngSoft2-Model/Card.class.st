@@ -6,6 +6,12 @@ Class {
 }
 
 { #category : 'testing' }
+Card >> applyEffectFrom: aCardOwner to: aCardTarget in: aGame [
+
+	self subclassResponsibility
+]
+
+{ #category : 'testing' }
 Card >> consumptionFactor [ 
 	^ 1.
 ]
@@ -23,7 +29,21 @@ Card >> isActiveIn: aGame [
 ]
 
 { #category : 'testing' }
+Card >> leaveTheHandOf: aCardOwner in: aGame [
+
+	self subclassResponsibility
+]
+
+{ #category : 'testing' }
 Card >> shipRanOutOfFuelIn: aGame [
 
 	^ self
+]
+
+{ #category : 'testing' }
+Card >> useFrom: aCardOwner to: aCardTarget in: aGame [
+
+	self applyEffectFrom: aCardOwner to: aCardTarget in: aGame.
+	self leaveTheHandOf: aCardOwner in: aGame.
+	aGame lastPlayedCardWas: self
 ]
