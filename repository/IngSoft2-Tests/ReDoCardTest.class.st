@@ -115,6 +115,54 @@ ReDoCardTest >> testWhenAShipUsesAReDoCardAfterAAccelerationCardThenTheAccelerat
 ]
 
 { #category : 'tests' }
+ReDoCardTest >> testWhenAShipUsesAReDoCardAfterAnOverloadCardWhenItsNotHisTurnThenIsInvalid [
+
+	| ships aShip aBoard oneDice dices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck anOverloadCard aReDoCard |
+	numberOfCells := 10.
+	someProbabilities := Dictionary new
+		                     at: 1
+		                     put: (NormalCell initializeCellOn: numberOfCells);
+		                     yourself.
+	aCellGenerator := CellGenerator basedOn: someProbabilities.
+
+	aBoard := Board
+		          withATotalNumberOfCellsOf: numberOfCells
+		          generatedWith: aCellGenerator
+		          andAWormHoleBetweenCells: 7
+		          and: 9.
+
+	oneDice := AChargedDice withATotalNumberOfFacesOf: 3.
+	dices := OrderedCollection with: oneDice.
+
+	aShip := Ship named: 'Venture' withAChargeBasedOn: dices.
+	anotherShip := Ship named: 'Axiom' withAChargeBasedOn: dices.
+
+	ships := OrderedCollection with: aShip.
+	ships add: anotherShip.
+
+	anOverloadCard := OverloadCard new.
+	aReDoCard := ReDoCard new.
+	cards := OrderedCollection with: anOverloadCard with: aReDoCard.
+	aDeck := Deck with: cards.
+
+	aGame := SpaceShipGame
+		         completedAtLap: 1
+		         with: aBoard
+		         and: dices
+		         and: ships
+		         and: aDeck.
+
+	aGame playCard: anOverloadCard from: aShip to: anotherShip.
+	aGame executeTurn.
+
+	self
+		should: [ aGame playCard: aReDoCard from: aShip to: anotherShip ]
+		raise: Error
+		withMessageText: 'You can only play this card when its your turn'.
+	self assert: ((aGame cardManagerOf: aShip) hasInHand: aReDoCard)
+]
+
+{ #category : 'tests' }
 ReDoCardTest >> testWhenAShipUsesAReDoCardThenItsRemovedFromItsHand [
 
 	| ships aShip aBoard oneDice dices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck anOverloadCard anRedoCard |
