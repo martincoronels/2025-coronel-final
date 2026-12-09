@@ -1,6 +1,6 @@
 Class {
 	#name : 'NitroCard',
-	#superclass : 'Card',
+	#superclass : 'InstantCard',
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
 }
@@ -9,12 +9,4 @@ Class {
 NitroCard >> applyEffectFrom: aCardOwner to: aCardTarget in: aGame [
 
 	aGame applyACardEffect: NitroEffect new to: aCardTarget.
-]
-
-{ #category : 'testing' }
-NitroCard >> useFrom: aCardOwner to: aCardTarget in: aGame [
-
-	self applyEffectFrom: aCardOwner to: aCardTarget in: aGame.
-	aGame discard: self from: aCardOwner.
-	aGame lastPlayedCardWas: self.
 ]
