@@ -1,6 +1,6 @@
 Class {
 	#name : 'OverloadCard',
-	#superclass : 'Card',
+	#superclass : 'PermanentCard',
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
 }
@@ -16,12 +16,4 @@ OverloadCard >> applyEffectFrom: aCardOwner to: aCardTarget in: aGame [
 OverloadCard >> effect [
 
 	^ -2.
-]
-
-{ #category : 'as yet unclassified' }
-OverloadCard >> useFrom: aCardOwner to: aCardTarget in: aGame [
-
-	self applyEffectFrom: aCardOwner to: aCardTarget in: aGame.
-	aGame eliminate: self from: aCardOwner.
-	aGame lastPlayedCardWas: self.
 ]

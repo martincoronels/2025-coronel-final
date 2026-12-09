@@ -1,6 +1,6 @@
 Class {
 	#name : 'CancellationCard',
-	#superclass : 'Card',
+	#superclass : 'InstantCard',
 	#instVars : [
 		'cardToCancel'
 	],
@@ -33,12 +33,4 @@ CancellationCard >> checkCardToCancelIsActiveIn: aGame [
 CancellationCard >> selectedCard: aCard [
 
 	cardToCancel := aCard.
-]
-
-{ #category : 'testing' }
-CancellationCard >> useFrom: aCardOwner to: aCardTarget in: aGame [
-
-	self applyEffectFrom: aCardOwner to: aCardTarget in: aGame.
-	aGame discard: self from: aCardOwner.
-	aGame lastPlayedCardWas: self.
 ]
