@@ -1,6 +1,6 @@
 Class {
 	#name : 'AllianceCard',
-	#superclass : 'Card',
+	#superclass : 'PermanentCard',
 	#instVars : [
 		'owner',
 		'target'
@@ -36,12 +36,4 @@ AllianceCard >> remember: aCardOwner and: aCardTarget [
 
 	owner := aCardOwner.
 	target := aCardTarget.
-]
-
-{ #category : 'testing' }
-AllianceCard >> useFrom: aCardOwner to: aCardTarget in: aGame [
-
-	self applyEffectFrom: aCardOwner to: aCardTarget in: aGame.
-	aGame eliminate: self from: aCardOwner.
-	aGame lastPlayedCardWas: self.
 ]
