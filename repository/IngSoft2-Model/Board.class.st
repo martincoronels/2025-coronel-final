@@ -90,6 +90,12 @@ Board >> addShip: aShip toCellAt: aPosition [
 ]
 
 { #category : 'accessing' }
+Board >> calculateTargetPositionFor: totalSteps [
+
+	^ (totalSteps - 1) \\ self numberOfCells + 1
+]
+
+{ #category : 'accessing' }
 Board >> cellNumber: aNumber [
 	
     ^ cells at: aNumber
@@ -98,21 +104,12 @@ Board >> cellNumber: aNumber [
 ]
 
 { #category : 'accessing' }
-Board >> cells [
-
-	^ cells.
-
-
-]
-
-{ #category : 'accessing' }
 Board >> determineAndApplyEffectTo: aShip atCurrentCellFrom: aGame [
 
-
 	| specialCell |
-	specialCell := cells at: (aGame positionOf: aShip).
-	specialCell applyEffectTo: aShip of: aGame. 
-	^ specialCell.
+	specialCell := cells at: (self positionOf: aShip).
+	specialCell applyEffectTo: aShip of: aGame.
+	^ specialCell
 ]
 
 { #category : 'accessing' }
@@ -134,10 +131,23 @@ Board >> initializeWith: aNumberOfCells andTheseCells: someCells andAWormHoleBew
 	wormsHolesSecondEntrance := secondEntrance
 ]
 
+{ #category : 'accessing' }
+Board >> moveShip: aShip toCellAt: aPosition [
+
+	self removeShip: aShip fromCellAt: (self positionOf: aShip).
+	self addShip: aShip toCellAt: aPosition
+]
+
 { #category : 'initialization' }
 Board >> numberOfCells [
 
 	^ cells size.
+]
+
+{ #category : 'accessing' }
+Board >> positionOf: aShip [
+
+	^ (cells detect: [ :cell | cell includes: aShip ]) number
 ]
 
 { #category : 'accessing' }

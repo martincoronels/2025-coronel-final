@@ -85,12 +85,6 @@ SpaceShipGame >> applyToAllSpaceShips: aCard [
 	ships do: [ :aShip | self applyACardEffect: aCard to: aShip ].
 ]
 
-{ #category : 'accessing' }
-SpaceShipGame >> calculateTargetPositionFor: totalSteps [
-
-	^ (totalSteps - 1) \\ board numberOfCells + 1
-]
-
 { #category : 'as yet unclassified' }
 SpaceShipGame >> cardManagerOf: aShip [
 
@@ -266,7 +260,7 @@ SpaceShipGame >> move: aShip by: steps [
 
 	| totalSteps targetPosition aConsumption |
 	totalSteps := (self positionOf: aShip) + steps.
-	targetPosition := self calculateTargetPositionFor: totalSteps.
+	targetPosition := board calculateTargetPositionFor: totalSteps.
 
 	aConsumption := steps abs * (self consumptionFactorFor: aShip).
 	(aShip currentFuel > aConsumption)
@@ -281,8 +275,7 @@ SpaceShipGame >> move: aShip by: steps [
 SpaceShipGame >> move: aShip to: targetPosition andConsume: aConsumption [
 
 	aShip consumeFuel: aConsumption.
-	self performMoveOf: aShip to: targetPosition.
-
+	board moveShip: aShip toCellAt: targetPosition
 ]
 
 { #category : 'as yet unclassified' }
@@ -299,15 +292,6 @@ SpaceShipGame >> penalize: aShip withTurns: numberOfTurns [
 SpaceShipGame >> penaltyFor: aShip [ 
 
 	^ penalties at: (aShip name).
-]
-
-{ #category : 'as yet unclassified' }
-SpaceShipGame >> performMoveOf: aShip to: targetPosition [
-
-	| shipsPreviousPosition |
-	shipsPreviousPosition := self positionOf: aShip.
-	board removeShip: aShip fromCellAt: shipsPreviousPosition.
-	board addShip: aShip toCellAt: targetPosition.
 ]
 
 { #category : 'accessing' }
@@ -331,7 +315,7 @@ SpaceShipGame >> playCard: aCard from: aShip to: anotherShip [
 { #category : 'as yet unclassified' }
 SpaceShipGame >> positionOf: aShip [
 
-	^ ((board cells) detect: [ :cell | cell includes: aShip ]) number.
+	^ board positionOf: aShip
 ]
 
 { #category : 'as yet unclassified' }
@@ -354,7 +338,7 @@ SpaceShipGame >> returnToInitialPosition: aShip [
 	shipsPreviousPosition := self positionOf: aShip.
 	targetPosition := 1.
 	stepsDone := shipsPreviousPosition - targetPosition.
-	self performMoveOf: aShip to: targetPosition.
+	board moveShip: aShip toCellAt: targetPosition.
 	self updateLapFor: aShip withTotalSteps: (stepsDone negated). 
 	
 ]
@@ -415,7 +399,7 @@ SpaceShipGame >> tryToMoveUsingAllyOf: aShip to: targetPosition consuming: aCons
 		ifFalse: [
 			allyToUse := usableAllies anyOne.
 			allyToUse consumeFuel: aConsumption.
-			self performMoveOf: aShip to: targetPosition
+			board moveShip: aShip toCellAt: targetPosition
 		].
 ]
 
