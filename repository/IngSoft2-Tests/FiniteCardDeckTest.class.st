@@ -7,7 +7,7 @@ Class {
 
 { #category : 'tests' }
 FiniteCardDeckTest >> testWhenADeckIsGeneratedThenTheCardOfAShipIsNotInTheHandOfAnotherShip [
-"9"
+
 	| aGame aBoard aShip anotherShip ships oneDice dices numberOfCells cells someProbabilities aCardGenerator aDeck aCard |
 	cells := OrderedCollection new.
 	cells add: (NormalCell initializeCellOn: 1).
@@ -50,7 +50,7 @@ FiniteCardDeckTest >> testWhenADeckIsGeneratedThenTheCardOfAShipIsNotInTheHandOf
 
 { #category : 'tests' }
 FiniteCardDeckTest >> testWhenADeckIsGeneratedWithFiveCardsThenOnlyFiveCardsCanBeDrawn [
-"6"
+
 	| aGame aBoard aShip anotherShip ships oneDice dices numberOfCells cells someProbabilities aCardGenerator aDeck |
 	cells := OrderedCollection new.
 	cells add: (NormalCell initializeCellOn: 1).
@@ -95,7 +95,7 @@ FiniteCardDeckTest >> testWhenADeckIsGeneratedWithFiveCardsThenOnlyFiveCardsCanB
 
 { #category : 'tests' }
 FiniteCardDeckTest >> testWhenAGameStartsWithAFiniteDeckThenShipDoesntGetAnotherCard [
-"1"
+
 	| aGame aBoard aShip ships oneDice dices numberOfCells cells cards aDeck anotherShip |
 	cells := OrderedCollection new.
 	cells add: (NormalCell initializeCellOn: 1).
@@ -141,7 +141,7 @@ FiniteCardDeckTest >> testWhenAGameStartsWithAFiniteDeckThenShipDoesntGetAnother
 
 { #category : 'tests' }
 FiniteCardDeckTest >> testWhenDeckIsEmptyThenACancelledOverloadCardCanBeDrawnAtACardSpawnerCell [
-"3"
+
 	| aGame aBoard aShip anotherShip ships oneDice dices numberOfCells cells cards aDeck anOverloadCard aCancellationCard |
 	cells := OrderedCollection new.
 	cells add: (NormalCell initializeCellOn: 1).
@@ -192,7 +192,7 @@ FiniteCardDeckTest >> testWhenDeckIsEmptyThenACancelledOverloadCardCanBeDrawnAtA
 
 { #category : 'tests' }
 FiniteCardDeckTest >> testWhenDeckIsEmptyThenADiscardedCancellationCardCanBeDrawnAtACardSpawnerCell [
-"4"
+
 	| aGame aBoard aShip anotherShip ships oneDice dices numberOfCells cells cards aDeck anOverloadCard aCancellationCard |
 	cells := OrderedCollection new.
 	cells add: (NormalCell initializeCellOn: 1).
@@ -244,7 +244,7 @@ FiniteCardDeckTest >> testWhenDeckIsEmptyThenADiscardedCancellationCardCanBeDraw
 
 { #category : 'tests' }
 FiniteCardDeckTest >> testWhenDeckIsEmptyThenADiscardedReDoCardCanBeDrawnAtACardSpawnerCell [
-"5"
+
 	| aGame aBoard aShip anotherShip ships oneDice dices numberOfCells cells cards aDeck anOverloadCard aRepeatCard aReDoCard |
 	cells := OrderedCollection new.
 	cells add: (NormalCell initializeCellOn: 1).
@@ -296,7 +296,7 @@ FiniteCardDeckTest >> testWhenDeckIsEmptyThenADiscardedReDoCardCanBeDrawnAtACard
 
 { #category : 'tests' }
 FiniteCardDeckTest >> testWhenDeckIsEmptyThenADiscardedRepeatCardCanBeDrawnAtACardSpawnerCell [
-"2"
+
 	| aGame aBoard aShip ships oneDice dices numberOfCells cells cards aDeck anotherShip aRepeatCard|
 	cells := OrderedCollection new.
 	cells add: (NormalCell initializeCellOn: 1).
@@ -347,7 +347,7 @@ FiniteCardDeckTest >> testWhenDeckIsEmptyThenADiscardedRepeatCardCanBeDrawnAtACa
 
 { #category : 'tests' }
 FiniteCardDeckTest >> testWhenTheDeckDealsThenItGivesTheCardChosenAtRandom [
-"11"
+
 	| aGame aBoard aShip anotherShip ships oneDice dices numberOfCells cells cards aDeck aRepeatCard |
 	cells := OrderedCollection new.
 	cells add: (NormalCell initializeCellOn: 1).
@@ -391,7 +391,7 @@ FiniteCardDeckTest >> testWhenTheDeckDealsThenItGivesTheCardChosenAtRandom [
 
 { #category : 'tests' }
 FiniteCardDeckTest >> testWhenTheDiscardPileRefillsTheDeckThenItsCardsCannotBeDrawnTwice [
-"10"
+
 	| aGame aBoard aShip anotherShip ships oneDice dices numberOfCells cells cards aDeck aNitroCard |
 	cells := OrderedCollection new.
 	cells add: (NormalCell initializeCellOn: 1).
@@ -437,7 +437,7 @@ FiniteCardDeckTest >> testWhenTheDiscardPileRefillsTheDeckThenItsCardsCannotBeDr
 
 { #category : 'tests' }
 FiniteCardDeckTest >> testWhenTheRandomValueFallsInTheAccelerationRangeThenTheDeckHasAccelerationCards [
-"7"
+
 	| aGame aBoard aShip anotherShip ships oneDice dices numberOfCells cells someProbabilities aCardGenerator aDeck aCard |
 	cells := OrderedCollection new.
 	cells add: (NormalCell initializeCellOn: 1).
@@ -486,7 +486,7 @@ FiniteCardDeckTest >> testWhenTheRandomValueFallsInTheAccelerationRangeThenTheDe
 
 { #category : 'tests' }
 FiniteCardDeckTest >> testWhenTheRandomValueIsExactlyOnALimitThenTheDeckHasTheNextCard [
-"8"
+
 	| aGame aBoard aShip anotherShip ships oneDice dices numberOfCells cells someProbabilities aCardGenerator aDeck aCard |
 	cells := OrderedCollection new.
 	cells add: (NormalCell initializeCellOn: 1).

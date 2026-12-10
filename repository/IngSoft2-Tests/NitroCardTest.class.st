@@ -16,7 +16,7 @@ NitroCardTest >> should: anErrorBlock raise: anErrorClass withMessageText: error
 
 { #category : 'tests' }
 NitroCardTest >> testWhenANitroIncreasesAThrowThenItCountsToPassAHyperGravityCell [
-"7"
+
 	| aGame aBoard aShip anotherShip ships oneDice dices numberOfCells cells cards aDeck aNitroCard |
 	cells := OrderedCollection new.
 	cells add: (NormalCell initializeCellOn: 1).
@@ -62,7 +62,7 @@ NitroCardTest >> testWhenANitroIncreasesAThrowThenItCountsToPassAHyperGravityCel
 
 { #category : 'tests' }
 NitroCardTest >> testWhenAShipUsesANitroCardThenAnotherShipsFourthThrowIsNotIncreased [
-"2"
+
 	| ships aShip aBoard oneDice dices aBigDice bigDices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aNitroCard |
 	numberOfCells := 20.
 	someProbabilities := Dictionary new
@@ -108,7 +108,7 @@ NitroCardTest >> testWhenAShipUsesANitroCardThenAnotherShipsFourthThrowIsNotIncr
 
 { #category : 'tests' }
 NitroCardTest >> testWhenAShipUsesANitroCardThenAnotherShipsNextThrowIncreasesByThree [
-"1"
+
 
 	| ships aShip aBoard oneDice dices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck  aNitroCard |
 	numberOfCells := 14.
@@ -155,7 +155,7 @@ NitroCardTest >> testWhenAShipUsesANitroCardThenAnotherShipsNextThrowIncreasesBy
 
 { #category : 'tests' }
 NitroCardTest >> testWhenAShipUsesAReDoCardAfterANitroCardThenTheChosenShipsNextThrowIncreasesByThree [
-"5"
+
 	| ships aShip aBoard oneDice dices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aNitroCard aReDoCard |
 	numberOfCells := 10.
 	someProbabilities := Dictionary new
@@ -205,7 +205,7 @@ NitroCardTest >> testWhenAShipUsesAReDoCardAfterANitroCardThenTheChosenShipsNext
 
 { #category : 'tests' }
 NitroCardTest >> testWhenAShipUsesCancellationCardOnANitroCardThenItIsInvalid [
-"4"
+
 	| aGame aBoard aShip anotherShip ships oneDice dices numberOfCells cells cards aDeck aNitroCard aCancellationCard |
 	cells := OrderedCollection new.
 	cells add: (NormalCell initializeCellOn: 1).
@@ -255,7 +255,7 @@ NitroCardTest >> testWhenAShipUsesCancellationCardOnANitroCardThenItIsInvalid [
 
 { #category : 'tests' }
 NitroCardTest >> testWhenAShipWithANitroSkipsATurnThenItsNextThreeThrowsAreStillIncreased [
-"6"
+
 	| ships aShip aBoard oneDice dices aBigDice bigDices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aNitroCard |
 	numberOfCells := 20.
 	someProbabilities := Dictionary new
@@ -302,7 +302,7 @@ NitroCardTest >> testWhenAShipWithANitroSkipsATurnThenItsNextThreeThrowsAreStill
 
 { #category : 'tests' }
 NitroCardTest >> testWhenDeckIsEmptyThenADiscardedNitroCardCanBeDrawnAtACardSpawnerCell [
-"3"
+
 	| aGame aBoard aShip anotherShip ships oneDice dices numberOfCells cells cards aDeck aNitroCard |
 	cells := OrderedCollection new.
 	cells add: (NormalCell initializeCellOn: 1).

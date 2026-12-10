@@ -16,7 +16,7 @@ LeakCardTest >> should: anErrorBlock raise: anErrorClass withMessageText: errorM
 
 { #category : 'tests' }
 LeakCardTest >> testWhenAShipAffectedByALeakCardAndANitroCardRunsOutOfFuelThenOnlyTheLeakCardEnds [
-"7"
+
 	| ships aShip aBoard oneDice dices aBigDice bigDices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard aNitroCard |
 	numberOfCells := 20.
 	someProbabilities := Dictionary new
@@ -63,7 +63,7 @@ LeakCardTest >> testWhenAShipAffectedByALeakCardAndANitroCardRunsOutOfFuelThenOn
 
 { #category : 'tests' }
 LeakCardTest >> testWhenAShipAffectedByALeakCardAndAnAccelerationCardRunsOutOfFuelThenOnlyTheLeakCardEnds [
-"8"
+
 	| ships aShip aBoard oneDice dices aBigDice bigDices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard anAccelerationCard |
 	numberOfCells := 20.
 	someProbabilities := Dictionary new
@@ -110,7 +110,7 @@ LeakCardTest >> testWhenAShipAffectedByALeakCardAndAnAccelerationCardRunsOutOfFu
 
 { #category : 'tests' }
 LeakCardTest >> testWhenAShipAffectedByALeakCardAndAnOverloadCardRunsOutOfFuelThenOnlyTheLeakCardEnds [
-"6"
+
 	| ships aShip aBoard oneDice dices aBigDice bigDices aSmallDice smallDices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard anOverloadCard |
 	numberOfCells := 20.
 	someProbabilities := Dictionary new
@@ -159,7 +159,7 @@ LeakCardTest >> testWhenAShipAffectedByALeakCardAndAnOverloadCardRunsOutOfFuelTh
 
 { #category : 'tests' }
 LeakCardTest >> testWhenAShipAffectedByALeakCardRunsOutOfFuelThenItsFuelConsumptionIsNoLongerDoubled [
-"4"
+
 	| ships aShip aBoard oneDice dices aBigDice bigDices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard |
 	numberOfCells := 20.
 	someProbabilities := Dictionary new
@@ -204,7 +204,7 @@ LeakCardTest >> testWhenAShipAffectedByALeakCardRunsOutOfFuelThenItsFuelConsumpt
 
 { #category : 'tests' }
 LeakCardTest >> testWhenAShipAffectedByTwoLeakCardsRunsOutOfFuelThenBothLeakCardsEnd [
-"5"
+
 	| ships aShip aBoard oneDice dices aBigDice bigDices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard anotherLeakCard |
 	numberOfCells := 20.
 	someProbabilities := Dictionary new
@@ -251,7 +251,7 @@ LeakCardTest >> testWhenAShipAffectedByTwoLeakCardsRunsOutOfFuelThenBothLeakCard
 
 { #category : 'tests' }
 LeakCardTest >> testWhenAShipAndItsAllyRunOutOfFuelThenTheLeakCardOfTheAllyEnds [
-"13"
+
 	| ships aShip aBoard oneDice dices aSmallDice smallDices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard anAllianceCard |
 	numberOfCells := 10.
 	someProbabilities := Dictionary new
@@ -298,7 +298,7 @@ LeakCardTest >> testWhenAShipAndItsAllyRunOutOfFuelThenTheLeakCardOfTheAllyEnds 
 
 { #category : 'tests' }
 LeakCardTest >> testWhenAShipIsAffectedByTwoLeakCardsThenItsFuelConsumptionIsQuadrupled [
-"12"
+
 	| ships aShip aBoard oneDice dices aBigDice bigDices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard anotherLeakCard |
 	numberOfCells := 10.
 	someProbabilities := Dictionary new
@@ -345,7 +345,7 @@ LeakCardTest >> testWhenAShipIsAffectedByTwoLeakCardsThenItsFuelConsumptionIsQua
 
 { #category : 'tests' }
 LeakCardTest >> testWhenAShipUsesALeakCardThenAnotherShipsFuelConsumptionIsDoubled [
-"1"
+
 	| ships aShip aBoard oneDice dices aBigDice bigDices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard |
 	numberOfCells := 10.
 	someProbabilities := Dictionary new
@@ -391,7 +391,7 @@ LeakCardTest >> testWhenAShipUsesALeakCardThenAnotherShipsFuelConsumptionIsDoubl
 
 { #category : 'tests' }
 LeakCardTest >> testWhenAShipUsesALeakCardThenItIsRemovedFromItsHand [
-"2"
+
 	| ships aShip aBoard oneDice dices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard |
 	numberOfCells := 10.
 	someProbabilities := Dictionary new
@@ -433,7 +433,7 @@ LeakCardTest >> testWhenAShipUsesALeakCardThenItIsRemovedFromItsHand [
 
 { #category : 'tests' }
 LeakCardTest >> testWhenAShipUsesALeakCardWhenItsNotHisTurnThenIsInvalid [
-"3"
+
 	| ships aShip aBoard oneDice dices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard |
 	numberOfCells := 10.
 	someProbabilities := Dictionary new
@@ -478,7 +478,7 @@ LeakCardTest >> testWhenAShipUsesALeakCardWhenItsNotHisTurnThenIsInvalid [
 
 { #category : 'tests' }
 LeakCardTest >> testWhenAShipUsesAReDoCardAfterALeakCardThenTheChosenShipsFuelConsumptionIsDoubled [
-"9"
+
 	| ships aShip aBoard oneDice dices aBigDice bigDices aGame anotherShip aThirdShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard aReDoCard |
 	numberOfCells := 10.
 	someProbabilities := Dictionary new
@@ -527,7 +527,7 @@ LeakCardTest >> testWhenAShipUsesAReDoCardAfterALeakCardThenTheChosenShipsFuelCo
 
 { #category : 'tests' }
 LeakCardTest >> testWhenAShipUsesCancellationCardOnALeakCardThenItsFuelConsumptionIsNoLongerDoubled [
-"14"
+
 	| ships aShip aBoard oneDice dices aBigDice bigDices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard aCancellationCard |
 	numberOfCells := 10.
 	someProbabilities := Dictionary new
@@ -579,7 +579,7 @@ LeakCardTest >> testWhenAShipUsesCancellationCardOnALeakCardThenItsFuelConsumpti
 
 { #category : 'tests' }
 LeakCardTest >> testWhenAnAllyLendsFuelToAShipAffectedByALeakCardThenTheAllyPaysTheDoubledConsumption [
-"10"
+
 	| ships aShip aBoard oneDice dices aBigDice bigDices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard anAllianceCard |
 	numberOfCells := 10.
 	someProbabilities := Dictionary new
@@ -626,7 +626,7 @@ LeakCardTest >> testWhenAnAllyLendsFuelToAShipAffectedByALeakCardThenTheAllyPays
 
 { #category : 'tests' }
 LeakCardTest >> testWhenAnAllyLendsFuelToAShipAffectedByALeakCardThenTheLeakCardKeepsAffectingIt [
-"11"
+
 	| ships aShip aBoard oneDice dices aBigDice bigDices aGame anotherShip numberOfCells someProbabilities aCellGenerator cards aDeck aLeakCard anAllianceCard |
 	numberOfCells := 10.
 	someProbabilities := Dictionary new
@@ -673,7 +673,7 @@ LeakCardTest >> testWhenAnAllyLendsFuelToAShipAffectedByALeakCardThenTheLeakCard
 
 { #category : 'tests' }
 LeakCardTest >> testWhenDeckIsEmptyThenAnExpiredLeakCardCanBeDrawnAtACardSpawnerCell [
-"15"
+
 	| ships aShip aBoard oneDice dices aBigDice bigDices aGame anotherShip numberOfCells cells cards aDeck aLeakCard |
 	cells := OrderedCollection new.
 	cells add: (NormalCell initializeCellOn: 1).
