@@ -2,13 +2,9 @@ Class {
 	#name : 'Board',
 	#superclass : 'Object',
 	#instVars : [
-		'numberOfCells',
-		'totalBoardCells',
 		'cells',
 		'wormsHolesFirstEntrance',
-		'wormsHolesSecondEntrance',
-		'aCellGenerator',
-		'someProbabilities'
+		'wormsHolesSecondEntrance'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
@@ -59,7 +55,7 @@ Board class >> withATotalNumberOfCellsOf: numberOfCells generatedWith: aCellGene
     self the: secondEntrance isSmallerThan: firstEntrance.
 
 	boardCells := OrderedCollection new.
-	"1 to: numberOfCells do: [ :i | boardCells add: (aCellGenerator determineATypeOfCellOn: i) ]."
+
 	1 to: (firstEntrance - 1) do: [ :i | boardCells add: (aCellGenerator determineATypeOfCellOn: i) ].
 	boardCells add: (aCellGenerator generateWormHoleEntryOn: firstEntrance between: firstEntrance and: secondEntrance).
 	(firstEntrance + 1) to: (secondEntrance - 1) do: [ :i | boardCells add: (aCellGenerator determineATypeOfCellOn: i) ].

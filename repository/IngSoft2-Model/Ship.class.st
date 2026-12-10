@@ -6,9 +6,6 @@ Class {
 		'fuelCharged',
 		'maximumFuel'
 	],
-	#classInstVars : [
-		'shipsName'
-	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
 }

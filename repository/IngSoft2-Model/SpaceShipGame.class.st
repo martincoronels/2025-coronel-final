@@ -12,7 +12,6 @@ Class {
 		'shipsCurrentLap',
 		'deck',
 		'cardManagers',
-		'cardPlayHandler',
 		'lastEffectApplied',
 		'allies',
 		'maximumPossibleThrow',
@@ -186,10 +185,7 @@ SpaceShipGame >> eliminate: aCard from: aShip [
 SpaceShipGame >> executeTurn [
 
 	| ship |
-	
 	ship := self advanceTurnIfCurrentTurnsShipIsPenalized.
-	ship := ships at: shipSupposedToPlay.
-
 	self throwDiceFor: ship.
 	lastEffectApplied := board determineAndApplyEffectTo: ship atCurrentCellFrom: self.
 	self advanceTurn.
@@ -382,8 +378,7 @@ SpaceShipGame >> returnToInitialPosition: aShip [
 { #category : 'as yet unclassified' }
 SpaceShipGame >> rewardForMaximumThrowTo: aShip [
 
-	| result |
-	result := (Random new next < 0.8) ifTrue: [ aShip receiveReward ] ifFalse: [ aShip consumeFuel: 1 ].
+	(Random new next < 0.8) ifTrue: [ aShip receiveReward ] ifFalse: [ aShip consumeFuel: 1 ].
 ]
 
 { #category : 'adding' }

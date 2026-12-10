@@ -18,13 +18,6 @@ HyperGravityCell class >> initializeCellOn: aNumberOfCell withRequiredValue: aRe
 ]
 
 { #category : 'initialization' }
-HyperGravityCell class >> isAPositiveInteger: aNumber [
-
-    (aNumber isInteger and: [ aNumber >= 0 ]) ifFalse: [
-        Error signal: 'Number of cell must be a positive integer.' ].
-]
-
-{ #category : 'initialization' }
 HyperGravityCell class >> requiredValueIsAPositiveInteger: aNumber [
 
     (aNumber isInteger and: [ aNumber >= 0 ]) ifFalse: [
