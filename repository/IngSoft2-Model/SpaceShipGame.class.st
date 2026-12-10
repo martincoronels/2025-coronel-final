@@ -92,11 +92,9 @@ SpaceShipGame >> calculateTargetPositionFor: totalSteps [
 ]
 
 { #category : 'as yet unclassified' }
-SpaceShipGame >> cardManagerOf: aShip [ 
+SpaceShipGame >> cardManagerOf: aShip [
 
-	| aCardManager |
-	aCardManager := cardManagers detect: [ :manager | manager ship = aShip ].
-	^ aCardManager  .
+	^ cardManagers detect: [ :manager | manager ship = aShip ]
 ]
 
 { #category : 'as yet unclassified' }
@@ -118,7 +116,7 @@ SpaceShipGame >> consumptionFactorFor: aShip [
 { #category : 'as yet unclassified' }
 SpaceShipGame >> currentFuelFor: aShip [
 
-	^ (ships detect: [ :gameShip | gameShip = aShip]) currentFuel.
+	^ (self gameShipFor: aShip) currentFuel.
 ]
 
 { #category : 'as yet unclassified' }
@@ -169,13 +167,7 @@ SpaceShipGame >> discardActiveCard: aCard [
 { #category : 'as yet unclassified' }
 SpaceShipGame >> eliminate: aCard from: aShip [
 
-	| cardManagerShip |
-
-	cardManagerShip := self cardManagerOf: aShip.
-
-	cardManagerShip deleteASpecificCard: aCard.
-	
-
+	(self cardManagerOf: aShip) deleteASpecificCard: aCard
 ]
 
 { #category : 'as yet unclassified' }
@@ -186,6 +178,12 @@ SpaceShipGame >> executeTurn [
 	self throwDiceFor: ship.
 	lastEffectApplied := board determineAndApplyEffectTo: ship atCurrentCellFrom: self.
 	self advanceTurn.
+]
+
+{ #category : 'accessing' }
+SpaceShipGame >> gameShipFor: aShip [
+
+	^ ships detect: [ :ship | ship = aShip ]
 ]
 
 { #category : 'initialization' }
@@ -215,24 +213,16 @@ SpaceShipGame >> initializeWith: laps with: aBoard with: gameDices with: gameShi
 ]
 
 { #category : 'testing' }
-SpaceShipGame >> isAPositiveInteger: numberOfFaces [
+SpaceShipGame >> isAPositiveInteger: numberOfTurns [
 
-	(numberOfFaces isInteger and: [ numberOfFaces > 0 ]) ifFalse: [
+	(numberOfTurns isInteger and: [ numberOfTurns > 0 ]) ifFalse: [
 		Error signal: 'The penalty must be a positive integer.' ]
 ]
 
 { #category : 'adding' }
 SpaceShipGame >> isAnAlly: aShip of: anotherShip [
 
-	| anAlly anotherAlly |
-	anAlly := ships detect: [ :ship | ship = aShip ].
-	anotherAlly := ships detect: [ :ship | ship = anotherShip ].
-	
-	^ (self alliesOf: anAlly) includes: anotherAlly.
-
-	
-	
-
+	^ (self alliesOf: (self gameShipFor: aShip)) includes: (self gameShipFor: anotherShip)
 ]
 
 { #category : 'as yet unclassified' }
@@ -323,10 +313,7 @@ SpaceShipGame >> performMoveOf: aShip to: targetPosition [
 { #category : 'accessing' }
 SpaceShipGame >> pickACardFor: aShip [
 
-	| targetCardManager |
-	targetCardManager  := cardManagers detect: [ :aCardManager | aCardManager ship = aShip ]
-		ifNone: [ self error: 'No CardManager found for the given ship.' ].
-	targetCardManager pickACard: deck .
+	(self cardManagerOf: aShip) pickACard: deck
 ]
 
 { #category : 'as yet unclassified' }
@@ -334,8 +321,8 @@ SpaceShipGame >> playCard: aCard from: aShip to: anotherShip [
 
 	| aCardOwner aCardTarget |
 	
-	aCardOwner := ships detect: [ :ship | ship = aShip ].
-	aCardTarget := ships detect: [ :ship | ship = anotherShip ].
+	aCardOwner := self gameShipFor: aShip.
+	aCardTarget := self gameShipFor: anotherShip.
 	self check: aShip has: aCard.
 	aCard useFrom: aCardOwner to: aCardTarget in: self.
 	
@@ -380,12 +367,8 @@ SpaceShipGame >> rewardForMaximumThrowTo: aShip [
 
 { #category : 'adding' }
 SpaceShipGame >> shipCardsInHand: aShip [
-	| targetCardManager |
-	
-	targetCardManager := self cardManagerOf: aShip.
-	
-	^ targetCardManager cardsInHand size.
 
+	^ (self cardManagerOf: aShip) cardsInHand size
 ]
 
 { #category : 'as yet unclassified' }
