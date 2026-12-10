@@ -227,7 +227,7 @@ SpaceShipGame >> isAnyShipAffectedBy: aCard [
 ]
 
 { #category : 'as yet unclassified' }
-SpaceShipGame >> isShipSupposedToPLay: aShip [
+SpaceShipGame >> isShipSupposedToPlay: aShip [
 
 	aShip = (ships at: shipSupposedToPlay ) ifFalse: [ Error signal: 'You can only play this card when its your turn' ]
 ]

@@ -3,8 +3,8 @@ Class {
 	#superclass : 'Object',
 	#instVars : [
 		'cells',
-		'wormsHolesFirstEntrance',
-		'wormsHolesSecondEntrance'
+		'wormHoleSecondEntrance',
+		'wormHoleFirstEntrance'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
@@ -127,8 +127,8 @@ Board >> getShipsIntoFirstCellOfTheBoard: shipsCollection [
 Board >> initializeWith: aNumberOfCells andTheseCells: someCells andAWormHoleBeweenCells: firstEntrance and: secondEntrance [
 
 	cells := someCells.
-	wormsHolesFirstEntrance := firstEntrance.
-	wormsHolesSecondEntrance := secondEntrance
+	wormHoleFirstEntrance := firstEntrance.
+	wormHoleSecondEntrance := secondEntrance
 ]
 
 { #category : 'accessing' }
@@ -158,13 +158,13 @@ Board >> removeShip: aShip fromCellAt: aPosition [
 ]
 
 { #category : 'accessing' }
-Board >> wormsHolesFirstEntrance [
+Board >> wormHoleFirstEntrance [
 
-    ^ wormsHolesFirstEntrance.
+    ^ wormHoleFirstEntrance.
 ]
 
 { #category : 'accessing' }
-Board >> wormsHolesSecondEntrance [
+Board >> wormHoleSecondEntrance [
 
-    ^ wormsHolesSecondEntrance.
+    ^ wormHoleSecondEntrance.
 ]

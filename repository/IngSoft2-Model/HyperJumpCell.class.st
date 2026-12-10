@@ -12,7 +12,7 @@ Class {
 }
 
 { #category : 'initialization' }
-HyperJumpCell class >> distanceValueIsValid: distanceValues [
+HyperJumpCell class >> distanceValuesAreValid: distanceValues [
 
 	distanceValues isEmpty ifTrue: [ Error signal: 'Distance values must be a non-empty array.' ].
 	(distanceValues allSatisfy: [ :val | ((val valueInParsecs) isInteger)]) ifFalse: [ Error signal: 'All values must be integers.' ].
@@ -21,7 +21,7 @@ HyperJumpCell class >> distanceValueIsValid: distanceValues [
 { #category : 'initialization' }
 HyperJumpCell class >> initializeCellOn: aNumberOfCell withDistanceValues: distanceValues boardLength: aBoardLength numberOfCells: aNumberOfCells [
 
-	self distanceValueIsValid: distanceValues.
+	self distanceValuesAreValid: distanceValues.
 	self isAPositiveInteger: aNumberOfCell and: (aBoardLength valueInParsecs) and: aNumberOfCells.
 
 	^ (self new) setUpOn: aNumberOfCell withDistanceValues: distanceValues withBoardLength: aBoardLength withANumberOfCells: aNumberOfCells
@@ -36,7 +36,7 @@ HyperJumpCell class >> initializeCellOn: aNumberOfCell withParsecValues: aParsec
 	
 	boardLenght := ParsecDistance with: aBoardLengthInParsecs.
 
-	self distanceValueIsValid: parsecDistanceValues.
+	self distanceValuesAreValid: parsecDistanceValues.
 	self isAPositiveInteger: aNumberOfCell and: aBoardLengthInParsecs and: aNumberOfCells.
 
 	^ (self new) setUpOn: aNumberOfCell withDistanceValues: parsecDistanceValues withBoardLength: boardLenght withANumberOfCells: aNumberOfCells

@@ -36,7 +36,7 @@ WormHoleCellTest >> testWhenOneShipGetsToTheWormsHolesFirstEntranceThenItIsForwa
 	aGame executeTurn.
 
 	shipPositionAfterTheDices := aGame positionOf: aShip.
-	blackHolesSecondEntrance := aBoard wormsHolesSecondEntrance.
+	blackHolesSecondEntrance := aBoard wormHoleSecondEntrance.
 
 	self
 		assert: shipPositionAfterTheDices
@@ -74,7 +74,7 @@ WormHoleCellTest >> testWhenOneShipGetsToTheWormsHolesSecondEntranceThenItIsForw
 	aGame executeTurn.
 
 	shipPositionAfterTheDices := aGame positionOf: aShip.
-	blackHolesFirstEntrance := aBoard wormsHolesFirstEntrance.
+	blackHolesFirstEntrance := aBoard wormHoleFirstEntrance.
 
 	self
 		assert: shipPositionAfterTheDices

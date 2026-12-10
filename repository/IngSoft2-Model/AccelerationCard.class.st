@@ -8,7 +8,7 @@ Class {
 { #category : 'testing' }
 AccelerationCard >> applyEffectFrom: aCardOwner to: aCardTarget in: aGame [
 
-	aGame isShipSupposedToPLay: aCardOwner.
+	aGame isShipSupposedToPlay: aCardOwner.
 	aGame applyToAllSpaceShips: self.
 ]
 

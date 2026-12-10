@@ -116,7 +116,7 @@ BoardTest >> testWhenBoardIsSetWithAWormsHoleThenItHasAFirstEntrance [
 	
 	 aBoard := Board withATotalNumberOfCellsOf: 10 generatedWith: aCellGenerator andAWormHoleBetweenCells: 2  and: 6.
 	
-    self assert: (aBoard wormsHolesFirstEntrance) equals: 2.
+    self assert: (aBoard wormHoleFirstEntrance) equals: 2.
 ]
 
 { #category : 'tests' }
@@ -136,7 +136,7 @@ BoardTest >> testWhenBoardIsSetWithAWormsHoleThenItHasASecondEntrance [
 	
 	 aBoard := Board withATotalNumberOfCellsOf: 10 generatedWith: aCellGenerator andAWormHoleBetweenCells: 2  and: 6.
 
-    self assert: (aBoard wormsHolesSecondEntrance ) equals: 6.
+    self assert: (aBoard wormHoleSecondEntrance ) equals: 6.
 ]
 
 { #category : 'tests' }

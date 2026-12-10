@@ -12,7 +12,7 @@ Class {
 { #category : 'testing' }
 AllianceCard >> applyEffectFrom: aCardOwner to: aCardTarget in: aGame [
 
-	aGame isShipSupposedToPLay: aCardOwner.
+	aGame isShipSupposedToPlay: aCardOwner.
 	aGame ally: aCardOwner with: aCardTarget.
 	self remember: aCardOwner and: aCardTarget.
 ]

@@ -572,7 +572,7 @@ GameTest >> testWhenOneShipGetsToTheWormsHolesFirstEntranceThenItIsForwardedToTh
 
 	shipPositionAfterTheDices := aGame positionOf: aShip.
 
-	blackHolesSecondEntrance := aBoard wormsHolesSecondEntrance.
+	blackHolesSecondEntrance := aBoard wormHoleSecondEntrance.
 
 	self
 		assert: shipPositionAfterTheDices
@@ -611,7 +611,7 @@ GameTest >> testWhenOneShipGetsToTheWormsHolesSecondEntranceThenItIsForwardedToT
 
 	shipPositionAfterTheDices := aGame positionOf: aShip.
 
-	blackHolesFirstEntrance := aBoard wormsHolesFirstEntrance.
+	blackHolesFirstEntrance := aBoard wormHoleFirstEntrance.
 
 	self
 		assert: shipPositionAfterTheDices
