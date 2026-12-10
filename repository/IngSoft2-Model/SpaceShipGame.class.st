@@ -192,7 +192,8 @@ SpaceShipGame >> initializeWith: laps with: aBoard with: gameDices with: gameShi
 	
 	deck := aDeck.
 	cardManagers := ships collect: [ :aShip | CardManager of: aShip with: aDeck ].
-	lastCardPlayed := Card new.
+	lastCardPlayed := NullCard new.
+	lastEffectApplied := NullEffect new.
 	
    board := aBoard.
 	board getShipsIntoFirstCellOfTheBoard: ships.
