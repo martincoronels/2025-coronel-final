@@ -41,18 +41,22 @@ Board class >> theCell: position isOutOfRange: range [
 ]
 
 { #category : 'as yet unclassified' }
+Board class >> validateATotalNumberOfCellsOf: numberOfCells andAWormHoleBetweenCells: firstEntrance and: secondEntrance [
+
+	self isAPositiveInteger: numberOfCells.
+	self isAPositiveInteger: firstEntrance.
+	self isAPositiveInteger: secondEntrance.
+	self theCell: firstEntrance isOutOfRange: numberOfCells.
+	self theCell: secondEntrance isOutOfRange: numberOfCells.
+	self the: firstEntrance isDifferentFrom: secondEntrance.
+	self the: secondEntrance isSmallerThan: firstEntrance
+]
+
+{ #category : 'as yet unclassified' }
 Board class >> withATotalNumberOfCellsOf: numberOfCells generatedWith: aCellGenerator andAWormHoleBetweenCells: firstEntrance and: secondEntrance [
  
 	| boardCells |
-	 self isAPositiveInteger: numberOfCells.
-    self isAPositiveInteger: firstEntrance.
-    self isAPositiveInteger: secondEntrance.
-
-    self theCell: firstEntrance isOutOfRange: numberOfCells.
-    self theCell: secondEntrance isOutOfRange: numberOfCells.
-
-    self the: firstEntrance isDifferentFrom: secondEntrance.
-    self the: secondEntrance isSmallerThan: firstEntrance.
+	 self validateATotalNumberOfCellsOf: numberOfCells andAWormHoleBetweenCells: firstEntrance and: secondEntrance.
 
 	boardCells := OrderedCollection new.
 
@@ -69,15 +73,7 @@ Board class >> withATotalNumberOfCellsOf: numberOfCells generatedWith: aCellGene
 { #category : 'as yet unclassified' }
 Board class >> withATotalNumberOfCellsOf: numberOfCells whichAre: theseCells andAWormHoleBetweenCells: firstEntrance and: secondEntrance [
  
-    self isAPositiveInteger: numberOfCells.
-    self isAPositiveInteger: firstEntrance.
-    self isAPositiveInteger: secondEntrance.
-
-    self theCell: firstEntrance isOutOfRange: numberOfCells.
-    self theCell: secondEntrance isOutOfRange: numberOfCells.
-
-    self the: firstEntrance isDifferentFrom: secondEntrance.
-    self the: secondEntrance isSmallerThan: firstEntrance.
+    self validateATotalNumberOfCellsOf: numberOfCells andAWormHoleBetweenCells: firstEntrance and: secondEntrance.
 
     ^ self new initializeWith: numberOfCells
 		  andTheseCells: theseCells

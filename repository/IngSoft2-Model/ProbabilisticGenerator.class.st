@@ -11,7 +11,8 @@ Class {
 
 { #category : 'as yet unclassified' }
 ProbabilisticGenerator class >> basedOn: someProbabilities [
-	^ self new initializeBasedOn: someProbabilities drawnBy: Random new.
+
+	^ self basedOn: someProbabilities drawnBy: Random new
 ]
 
 { #category : 'as yet unclassified' }

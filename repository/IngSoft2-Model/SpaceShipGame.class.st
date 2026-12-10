@@ -22,9 +22,9 @@ Class {
 }
 
 { #category : 'as yet unclassified' }
-SpaceShipGame class >> completedAtLap: aNumberOfLap with: aBoard and: dices and: ships [ 
-	
-	^ (self new) initializeWith: aNumberOfLap with: aBoard with: dices with: ships with: (Deck with: OrderedCollection new).
+SpaceShipGame class >> completedAtLap: aNumberOfLap with: aBoard and: dices and: ships [
+
+	^ self completedAtLap: aNumberOfLap with: aBoard and: dices and: ships and: (Deck with: OrderedCollection new)
 ]
 
 { #category : 'as yet unclassified' }
