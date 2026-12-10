@@ -88,10 +88,7 @@ SpaceShipGame >> applyToAllSpaceShips: aCard [
 { #category : 'accessing' }
 SpaceShipGame >> calculateTargetPositionFor: totalSteps [
 
-	^ (totalSteps \\ board numberOfCells) = 0
-        ifTrue: [ board numberOfCells ]
-        ifFalse: [ totalSteps \\ board numberOfCells ].
-
+	^ (totalSteps - 1) \\ board numberOfCells + 1
 ]
 
 { #category : 'as yet unclassified' }
@@ -197,7 +194,7 @@ SpaceShipGame >> initializeWith: laps with: aBoard with: gameDices with: gameShi
 	winningLaps := laps.
 
 	dices := gameDices.
-	maximumPossibleThrow := dices inject: 0 into: [:sum :dice | sum + dice sizeOfTheDice].
+	maximumPossibleThrow := dices sum: [ :dice | dice sizeOfTheDice ].
 	
 	ships := gameShips deepCopy.
 	

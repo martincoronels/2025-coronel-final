@@ -32,13 +32,7 @@ CardManager >> addCardsAffecting: aCard [
 { #category : 'initialization' }
 CardManager >> applyEffect [
 
-	| effectValue |
-	
-	effectValue := 0.
-	cardsAffecting do: [ :card | effectValue := effectValue + (card effect) ].
-	
-	^ effectValue.
-	
+	^ cardsAffecting inject: 0 into: [ :total :card | total + card effect ]
 ]
 
 { #category : 'initialization' }
@@ -62,10 +56,7 @@ CardManager >> deleteASpecificCard: aCard [
 { #category : 'initialization' }
 CardManager >> deleteCardsAffecting: aCard [
 
-	| cardToRemove |
-	cardToRemove := cardsAffecting detect: [:each | each == aCard ] ifNone: [ ^self ].
-	cardsAffecting remove: cardToRemove.
-
+	cardsAffecting remove: aCard ifAbsent: [ ]
 ]
 
 { #category : 'initialization' }
