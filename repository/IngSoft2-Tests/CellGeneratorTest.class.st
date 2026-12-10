@@ -34,7 +34,7 @@ CellGeneratorTest >> testWhenACellIsDeterminedThenItIsReturnedAndAShipCanEnter [
 		                     at: 1
 		                     put: (AtomicBombCell initializeCellOn: 1);
 		                     yourself.
-	"aCellGenerator := CellGenerator new."
+
 	aCellGenerator := CellGenerator basedOn: someProbabilities.
 
 	aCell := aCellGenerator determineATypeOfCellOn: 1.
@@ -72,7 +72,7 @@ CellGeneratorTest >> testWhenACellIsDeterminedThenItIsReturnedAndAShipCanLeave [
 		                     at: 1
 		                     put: (AtomicBombCell initializeCellOn: 1);
 		                     yourself.
-	"aCellGenerator := CellGenerator new."
+
 	aCellGenerator := CellGenerator basedOn: someProbabilities.
 
 	aCell := aCellGenerator determineATypeOfCellOn: 1.
@@ -96,7 +96,6 @@ CellGeneratorTest >> testWhenACellIsGeneratedThenItIsPropelryAssigned [
         at: 1 put: (AtomicBombCell initializeCellOn: 1) ;
         yourself.
 	
-	"aCellGenerator := CellGenerator new."
 	aCellGenerator := CellGenerator basedOn: someProbabilites.
 	 
 	aCellNumber := 5.
@@ -134,7 +133,6 @@ CellGeneratorTest >> testWhenACellIsGeneratedThenItIsReturnedAndAShipCanEnter [
 		                    at: 1 put: (AtomicBombCell initializeCellOn: 1);
 		                    yourself.
 
-	"aCellGenerator := CellGenerator new."
 	aCellGenerator := CellGenerator basedOn: someProbabilites.
 
 	aCell := aCellGenerator pick.
@@ -172,7 +170,6 @@ CellGeneratorTest >> testWhenACellIsGeneratedThenItIsReturnedAndAShipCanLeave [
 		                    at: 1 put: (AtomicBombCell initializeCellOn: 1);
 		                    yourself.
 
-	"aCellGenerator := CellGenerator new."
 	aCellGenerator := CellGenerator basedOn: someProbabilites.
 
 	aCell := aCellGenerator pick.

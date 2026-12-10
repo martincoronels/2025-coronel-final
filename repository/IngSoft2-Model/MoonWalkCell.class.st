@@ -2,7 +2,6 @@ Class {
 	#name : 'MoonWalkCell',
 	#superclass : 'Cell',
 	#instVars : [
-		'requiredValue',
 		'numberOfCellsToGoBack'
 	],
 	#category : 'IngSoft2-Model',

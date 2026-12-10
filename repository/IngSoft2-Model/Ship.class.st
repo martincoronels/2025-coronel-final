@@ -6,9 +6,6 @@ Class {
 		'fuelCharged',
 		'maximumFuel'
 	],
-	#classInstVars : [
-		'shipsName'
-	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
 }
@@ -18,10 +15,8 @@ Ship class >> named: aName withAChargeBasedOn: someDices [
 
 	| initialFuelCharge |
 	self shipHasAValidName: aName.
-	initialFuelCharge := (someDices
-		                     inject: 0
-		                     into: [ :sum :aDie | sum + aDie sizeOfTheDice ]) * 2.
-	^ self new initializeWith: aName andAFuelCharge: initialFuelCharge.
+	initialFuelCharge := (someDices sum: [ :aDie | aDie sizeOfTheDice ]) * 2.
+	^ self new initializeWith: aName andAFuelCharge: initialFuelCharge
 ]
 
 { #category : 'instance creation' }

@@ -12,7 +12,6 @@ Class {
 		'shipsCurrentLap',
 		'deck',
 		'cardManagers',
-		'cardPlayHandler',
 		'lastEffectApplied',
 		'allies',
 		'maximumPossibleThrow',
@@ -23,9 +22,9 @@ Class {
 }
 
 { #category : 'as yet unclassified' }
-SpaceShipGame class >> completedAtLap: aNumberOfLap with: aBoard and: dices and: ships [ 
-	
-	^ (self new) initializeWith: aNumberOfLap with: aBoard with: dices with: ships with: (Deck with: OrderedCollection new).
+SpaceShipGame class >> completedAtLap: aNumberOfLap with: aBoard and: dices and: ships [
+
+	^ self completedAtLap: aNumberOfLap with: aBoard and: dices and: ships and: (Deck with: OrderedCollection new)
 ]
 
 { #category : 'as yet unclassified' }
@@ -86,21 +85,10 @@ SpaceShipGame >> applyToAllSpaceShips: aCard [
 	ships do: [ :aShip | self applyACardEffect: aCard to: aShip ].
 ]
 
-{ #category : 'accessing' }
-SpaceShipGame >> calculateTargetPositionFor: totalSteps [
-
-	^ (totalSteps \\ board numberOfCells) = 0
-        ifTrue: [ board numberOfCells ]
-        ifFalse: [ totalSteps \\ board numberOfCells ].
-
-]
-
 { #category : 'as yet unclassified' }
-SpaceShipGame >> cardManagerOf: aShip [ 
+SpaceShipGame >> cardManagerOf: aShip [
 
-	| aCardManager |
-	aCardManager := cardManagers detect: [ :manager | manager ship = aShip ].
-	^ aCardManager  .
+	^ cardManagers detect: [ :manager | manager ship = aShip ]
 ]
 
 { #category : 'as yet unclassified' }
@@ -122,7 +110,7 @@ SpaceShipGame >> consumptionFactorFor: aShip [
 { #category : 'as yet unclassified' }
 SpaceShipGame >> currentFuelFor: aShip [
 
-	^ (ships detect: [ :gameShip | gameShip = aShip]) currentFuel.
+	^ (self gameShipFor: aShip) currentFuel.
 ]
 
 { #category : 'as yet unclassified' }
@@ -173,26 +161,23 @@ SpaceShipGame >> discardActiveCard: aCard [
 { #category : 'as yet unclassified' }
 SpaceShipGame >> eliminate: aCard from: aShip [
 
-	| cardManagerShip |
-
-	cardManagerShip := self cardManagerOf: aShip.
-
-	cardManagerShip deleteASpecificCard: aCard.
-	
-
+	(self cardManagerOf: aShip) deleteASpecificCard: aCard
 ]
 
 { #category : 'as yet unclassified' }
 SpaceShipGame >> executeTurn [
 
 	| ship |
-	
 	ship := self advanceTurnIfCurrentTurnsShipIsPenalized.
-	ship := ships at: shipSupposedToPlay.
-
 	self throwDiceFor: ship.
 	lastEffectApplied := board determineAndApplyEffectTo: ship atCurrentCellFrom: self.
 	self advanceTurn.
+]
+
+{ #category : 'accessing' }
+SpaceShipGame >> gameShipFor: aShip [
+
+	^ ships detect: [ :ship | ship = aShip ]
 ]
 
 { #category : 'initialization' }
@@ -201,13 +186,14 @@ SpaceShipGame >> initializeWith: laps with: aBoard with: gameDices with: gameShi
 	winningLaps := laps.
 
 	dices := gameDices.
-	maximumPossibleThrow := dices inject: 0 into: [:sum :dice | sum + dice sizeOfTheDice].
+	maximumPossibleThrow := dices sum: [ :dice | dice sizeOfTheDice ].
 	
 	ships := gameShips deepCopy.
 	
 	deck := aDeck.
 	cardManagers := ships collect: [ :aShip | CardManager of: aShip with: aDeck ].
-	lastCardPlayed := Card new.
+	lastCardPlayed := NullCard new.
+	lastEffectApplied := NullEffect new.
 	
    board := aBoard.
 	board getShipsIntoFirstCellOfTheBoard: ships.
@@ -222,24 +208,16 @@ SpaceShipGame >> initializeWith: laps with: aBoard with: gameDices with: gameShi
 ]
 
 { #category : 'testing' }
-SpaceShipGame >> isAPositiveInteger: numberOfFaces [
+SpaceShipGame >> isAPositiveInteger: numberOfTurns [
 
-	(numberOfFaces isInteger and: [ numberOfFaces > 0 ]) ifFalse: [
+	(numberOfTurns isInteger and: [ numberOfTurns > 0 ]) ifFalse: [
 		Error signal: 'The penalty must be a positive integer.' ]
 ]
 
 { #category : 'adding' }
 SpaceShipGame >> isAnAlly: aShip of: anotherShip [
 
-	| anAlly anotherAlly |
-	anAlly := ships detect: [ :ship | ship = aShip ].
-	anotherAlly := ships detect: [ :ship | ship = anotherShip ].
-	
-	^ (self alliesOf: anAlly) includes: anotherAlly.
-
-	
-	
-
+	^ (self alliesOf: (self gameShipFor: aShip)) includes: (self gameShipFor: anotherShip)
 ]
 
 { #category : 'as yet unclassified' }
@@ -249,7 +227,7 @@ SpaceShipGame >> isAnyShipAffectedBy: aCard [
 ]
 
 { #category : 'as yet unclassified' }
-SpaceShipGame >> isShipSupposedToPLay: aShip [
+SpaceShipGame >> isShipSupposedToPlay: aShip [
 
 	aShip = (ships at: shipSupposedToPlay ) ifFalse: [ Error signal: 'You can only play this card when its your turn' ]
 ]
@@ -283,7 +261,7 @@ SpaceShipGame >> move: aShip by: steps [
 
 	| totalSteps targetPosition aConsumption |
 	totalSteps := (self positionOf: aShip) + steps.
-	targetPosition := self calculateTargetPositionFor: totalSteps.
+	targetPosition := board calculateTargetPositionFor: totalSteps.
 
 	aConsumption := steps abs * (self consumptionFactorFor: aShip).
 	(aShip currentFuel > aConsumption)
@@ -298,8 +276,7 @@ SpaceShipGame >> move: aShip by: steps [
 SpaceShipGame >> move: aShip to: targetPosition andConsume: aConsumption [
 
 	aShip consumeFuel: aConsumption.
-	self performMoveOf: aShip to: targetPosition.
-
+	board moveShip: aShip toCellAt: targetPosition
 ]
 
 { #category : 'as yet unclassified' }
@@ -318,22 +295,10 @@ SpaceShipGame >> penaltyFor: aShip [
 	^ penalties at: (aShip name).
 ]
 
-{ #category : 'as yet unclassified' }
-SpaceShipGame >> performMoveOf: aShip to: targetPosition [
-
-	| shipsPreviousPosition |
-	shipsPreviousPosition := self positionOf: aShip.
-	board removeShip: aShip fromCellAt: shipsPreviousPosition.
-	board addShip: aShip toCellAt: targetPosition.
-]
-
 { #category : 'accessing' }
 SpaceShipGame >> pickACardFor: aShip [
 
-	| targetCardManager |
-	targetCardManager  := cardManagers detect: [ :aCardManager | aCardManager ship = aShip ]
-		ifNone: [ self error: 'No CardManager found for the given ship.' ].
-	targetCardManager pickACard: deck .
+	(self cardManagerOf: aShip) pickACard: deck
 ]
 
 { #category : 'as yet unclassified' }
@@ -341,8 +306,8 @@ SpaceShipGame >> playCard: aCard from: aShip to: anotherShip [
 
 	| aCardOwner aCardTarget |
 	
-	aCardOwner := ships detect: [ :ship | ship = aShip ].
-	aCardTarget := ships detect: [ :ship | ship = anotherShip ].
+	aCardOwner := self gameShipFor: aShip.
+	aCardTarget := self gameShipFor: anotherShip.
 	self check: aShip has: aCard.
 	aCard useFrom: aCardOwner to: aCardTarget in: self.
 	
@@ -351,7 +316,7 @@ SpaceShipGame >> playCard: aCard from: aShip to: anotherShip [
 { #category : 'as yet unclassified' }
 SpaceShipGame >> positionOf: aShip [
 
-	^ ((board cells) detect: [ :cell | cell includes: aShip ]) number.
+	^ board positionOf: aShip
 ]
 
 { #category : 'as yet unclassified' }
@@ -374,7 +339,7 @@ SpaceShipGame >> returnToInitialPosition: aShip [
 	shipsPreviousPosition := self positionOf: aShip.
 	targetPosition := 1.
 	stepsDone := shipsPreviousPosition - targetPosition.
-	self performMoveOf: aShip to: targetPosition.
+	board moveShip: aShip toCellAt: targetPosition.
 	self updateLapFor: aShip withTotalSteps: (stepsDone negated). 
 	
 ]
@@ -382,18 +347,13 @@ SpaceShipGame >> returnToInitialPosition: aShip [
 { #category : 'as yet unclassified' }
 SpaceShipGame >> rewardForMaximumThrowTo: aShip [
 
-	| result |
-	result := (Random new next < 0.8) ifTrue: [ aShip receiveReward ] ifFalse: [ aShip consumeFuel: 1 ].
+	(Random new next < 0.8) ifTrue: [ aShip receiveReward ] ifFalse: [ aShip consumeFuel: 1 ].
 ]
 
 { #category : 'adding' }
 SpaceShipGame >> shipCardsInHand: aShip [
-	| targetCardManager |
-	
-	targetCardManager := self cardManagerOf: aShip.
-	
-	^ targetCardManager cardsInHand size.
 
+	^ (self cardManagerOf: aShip) cardsInHand size
 ]
 
 { #category : 'as yet unclassified' }
@@ -440,7 +400,7 @@ SpaceShipGame >> tryToMoveUsingAllyOf: aShip to: targetPosition consuming: aCons
 		ifFalse: [
 			allyToUse := usableAllies anyOne.
 			allyToUse consumeFuel: aConsumption.
-			self performMoveOf: aShip to: targetPosition
+			board moveShip: aShip toCellAt: targetPosition
 		].
 ]
 

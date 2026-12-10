@@ -8,7 +8,7 @@ Class {
 { #category : 'testing' }
 LeakCard >> applyEffectFrom: aCardOwner to: aCardTarget in: aGame [
 
-	aGame isShipSupposedToPLay: aCardOwner.
+	aGame isShipSupposedToPlay: aCardOwner.
 	aGame applyACardEffect: self to: aCardTarget
 ]
 

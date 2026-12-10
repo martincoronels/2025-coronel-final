@@ -47,7 +47,6 @@ CancellationCardTest >> testWhenACancellationCardIsUsedThenItsEliminatedFromTheH
 	cards := OrderedCollection with: anAccelerationCard with: anCancellationCard.
 
 	aDeck := AChargedDeck cards: cards withNShips: (ships size) .
-	"self assert: (aDeck cards isEmpty) not."
 
 	aGame := SpaceShipGame
 		         completedAtLap: 1
@@ -149,7 +148,6 @@ CancellationCardTest >> testWhenAShipUsesCancellationCardOnAAcelerationCardThenT
 	cards := OrderedCollection with: anAccelerationCard with: anCancellationCard.
 
 	aDeck := AChargedDeck cards: cards withNShips: (ships size) .
-	"self assert: (aDeck cards isEmpty) not."
 
 	aGame := SpaceShipGame
 		         completedAtLap: 1
@@ -201,7 +199,6 @@ CancellationCardTest >> testWhenAShipUsesCancellationCardOnAAcelerationCardThenT
 	cards := OrderedCollection with: anAccelerationCard with: anotherAccelerationCard with: anCancellationCard.
 
 	aDeck := AChargedDeck cards: cards withNShips: (ships size) .
-	"self assert: (aDeck cards isEmpty) not."
 
 	aGame := SpaceShipGame
 		         completedAtLap: 1

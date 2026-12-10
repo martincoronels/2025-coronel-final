@@ -52,7 +52,7 @@ ShipTest >> testWhenAShipWithAChargeOfFourFuelsMovesFromAPositionConsumingTwoFue
 ShipTest >> testWhenNewShipIsCreatedThenItHasAName [
 
 	| aShip oneDice dices |
-	"aShip := Ship new."
+
 	oneDice := AChargedDice withATotalNumberOfFacesOf: 2.
 	dices := OrderedCollection with: oneDice.
 	aShip := Ship named: 'Millenium Falcon' withAChargeBasedOn: dices.
@@ -160,7 +160,6 @@ ShipTest >> testWhenShipIsCreatedThenItStarsAtStartingPosition [
 		         and: dices
 		         and: ships.
 
-	"self assert: (aShip position) equals: 1."
 	self assert: (aGame positionOf: aShip) equals: 1
 ]
 
@@ -229,9 +228,7 @@ ShipTest >> testWhenShipMovesOnePositionFromStartingPositionThenItMovesAccording
 	oneDice := AChargedDice withATotalNumberOfFacesOf: 5.
 	dices := OrderedCollection with: oneDice.
 	aShip := Ship named: 'Discovery One' withAChargeBasedOn: dices.
-	"aShip chargeFuelUpTo: 5.
 	
-	aShip moveTo: 1 andConsume: 1."
 	numberOfCells := 20.
 	someProbabilities := Dictionary new
 		                     at: 1
@@ -255,7 +252,6 @@ ShipTest >> testWhenShipMovesOnePositionFromStartingPositionThenItMovesAccording
 
 	aGame move: aShip to: 1 andConsume: 1.
 
-	"self assert: (aShip position) equals: 1."
 	self assert: (aGame positionOf: aShip) equals: 1
 ]
 
@@ -267,8 +263,6 @@ ShipTest >> testWhenShipRunsOutOfFuelAndRestoresItThenItFillsUpTheTank [
 	dices := OrderedCollection with: oneDice.
 	aShip := Ship named: 'Apolo' withAChargeBasedOn: dices.
 
-	"aShip chargeFuelUpTo: 5.
-	aShip moveTo: 5 andConsume: 5."
 	numberOfCells := 20.
 	someProbabilities := Dictionary new
 		                     at: 1
@@ -304,8 +298,6 @@ ShipTest >> testWhenShipRunsOutOfFuelThenItStaysAtCurrentPosition [
 	oneDice := AChargedDice withATotalNumberOfFacesOf: 5.
 	dices := OrderedCollection with: oneDice.
 	aShip := Ship named: 'Axiom' withAChargeBasedOn: dices.
-	"aShip chargeFuelUpTo: 1.
-	aShip moveTo: 1 andConsume: 1."
 
 	numberOfCells := 20.
 	someProbabilities := Dictionary new

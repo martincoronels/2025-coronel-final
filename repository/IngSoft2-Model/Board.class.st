@@ -2,13 +2,9 @@ Class {
 	#name : 'Board',
 	#superclass : 'Object',
 	#instVars : [
-		'numberOfCells',
-		'totalBoardCells',
 		'cells',
-		'wormsHolesFirstEntrance',
-		'wormsHolesSecondEntrance',
-		'aCellGenerator',
-		'someProbabilities'
+		'wormHoleSecondEntrance',
+		'wormHoleFirstEntrance'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
@@ -45,21 +41,25 @@ Board class >> theCell: position isOutOfRange: range [
 ]
 
 { #category : 'as yet unclassified' }
+Board class >> validateATotalNumberOfCellsOf: numberOfCells andAWormHoleBetweenCells: firstEntrance and: secondEntrance [
+
+	self isAPositiveInteger: numberOfCells.
+	self isAPositiveInteger: firstEntrance.
+	self isAPositiveInteger: secondEntrance.
+	self theCell: firstEntrance isOutOfRange: numberOfCells.
+	self theCell: secondEntrance isOutOfRange: numberOfCells.
+	self the: firstEntrance isDifferentFrom: secondEntrance.
+	self the: secondEntrance isSmallerThan: firstEntrance
+]
+
+{ #category : 'as yet unclassified' }
 Board class >> withATotalNumberOfCellsOf: numberOfCells generatedWith: aCellGenerator andAWormHoleBetweenCells: firstEntrance and: secondEntrance [
  
 	| boardCells |
-	 self isAPositiveInteger: numberOfCells.
-    self isAPositiveInteger: firstEntrance.
-    self isAPositiveInteger: secondEntrance.
-
-    self theCell: firstEntrance isOutOfRange: numberOfCells.
-    self theCell: secondEntrance isOutOfRange: numberOfCells.
-
-    self the: firstEntrance isDifferentFrom: secondEntrance.
-    self the: secondEntrance isSmallerThan: firstEntrance.
+	 self validateATotalNumberOfCellsOf: numberOfCells andAWormHoleBetweenCells: firstEntrance and: secondEntrance.
 
 	boardCells := OrderedCollection new.
-	"1 to: numberOfCells do: [ :i | boardCells add: (aCellGenerator determineATypeOfCellOn: i) ]."
+
 	1 to: (firstEntrance - 1) do: [ :i | boardCells add: (aCellGenerator determineATypeOfCellOn: i) ].
 	boardCells add: (aCellGenerator generateWormHoleEntryOn: firstEntrance between: firstEntrance and: secondEntrance).
 	(firstEntrance + 1) to: (secondEntrance - 1) do: [ :i | boardCells add: (aCellGenerator determineATypeOfCellOn: i) ].
@@ -73,15 +73,7 @@ Board class >> withATotalNumberOfCellsOf: numberOfCells generatedWith: aCellGene
 { #category : 'as yet unclassified' }
 Board class >> withATotalNumberOfCellsOf: numberOfCells whichAre: theseCells andAWormHoleBetweenCells: firstEntrance and: secondEntrance [
  
-    self isAPositiveInteger: numberOfCells.
-    self isAPositiveInteger: firstEntrance.
-    self isAPositiveInteger: secondEntrance.
-
-    self theCell: firstEntrance isOutOfRange: numberOfCells.
-    self theCell: secondEntrance isOutOfRange: numberOfCells.
-
-    self the: firstEntrance isDifferentFrom: secondEntrance.
-    self the: secondEntrance isSmallerThan: firstEntrance.
+    self validateATotalNumberOfCellsOf: numberOfCells andAWormHoleBetweenCells: firstEntrance and: secondEntrance.
 
     ^ self new initializeWith: numberOfCells
 		  andTheseCells: theseCells
@@ -98,6 +90,12 @@ Board >> addShip: aShip toCellAt: aPosition [
 ]
 
 { #category : 'accessing' }
+Board >> calculateTargetPositionFor: totalSteps [
+
+	^ (totalSteps - 1) \\ self numberOfCells + 1
+]
+
+{ #category : 'accessing' }
 Board >> cellNumber: aNumber [
 	
     ^ cells at: aNumber
@@ -106,21 +104,12 @@ Board >> cellNumber: aNumber [
 ]
 
 { #category : 'accessing' }
-Board >> cells [
-
-	^ cells.
-
-
-]
-
-{ #category : 'accessing' }
 Board >> determineAndApplyEffectTo: aShip atCurrentCellFrom: aGame [
 
-
 	| specialCell |
-	specialCell := cells at: (aGame positionOf: aShip).
-	specialCell applyEffectTo: aShip of: aGame. 
-	^ specialCell.
+	specialCell := cells at: (self positionOf: aShip).
+	specialCell applyEffectTo: aShip of: aGame.
+	^ specialCell
 ]
 
 { #category : 'accessing' }
@@ -138,14 +127,27 @@ Board >> getShipsIntoFirstCellOfTheBoard: shipsCollection [
 Board >> initializeWith: aNumberOfCells andTheseCells: someCells andAWormHoleBeweenCells: firstEntrance and: secondEntrance [
 
 	cells := someCells.
-	wormsHolesFirstEntrance := firstEntrance.
-	wormsHolesSecondEntrance := secondEntrance
+	wormHoleFirstEntrance := firstEntrance.
+	wormHoleSecondEntrance := secondEntrance
+]
+
+{ #category : 'accessing' }
+Board >> moveShip: aShip toCellAt: aPosition [
+
+	self removeShip: aShip fromCellAt: (self positionOf: aShip).
+	self addShip: aShip toCellAt: aPosition
 ]
 
 { #category : 'initialization' }
 Board >> numberOfCells [
 
 	^ cells size.
+]
+
+{ #category : 'accessing' }
+Board >> positionOf: aShip [
+
+	^ (cells detect: [ :cell | cell includes: aShip ]) number
 ]
 
 { #category : 'accessing' }
@@ -156,13 +158,13 @@ Board >> removeShip: aShip fromCellAt: aPosition [
 ]
 
 { #category : 'accessing' }
-Board >> wormsHolesFirstEntrance [
+Board >> wormHoleFirstEntrance [
 
-    ^ wormsHolesFirstEntrance.
+    ^ wormHoleFirstEntrance.
 ]
 
 { #category : 'accessing' }
-Board >> wormsHolesSecondEntrance [
+Board >> wormHoleSecondEntrance [
 
-    ^ wormsHolesSecondEntrance.
+    ^ wormHoleSecondEntrance.
 ]

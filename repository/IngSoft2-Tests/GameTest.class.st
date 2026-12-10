@@ -267,7 +267,7 @@ GameTest >> testWhenAShipWithTwoPenaltiesAreReduceByOneThenItHasOnePenaltyOnly [
 GameTest >> testWhenGameIsCreatedThenItHasAWinningLap [
 
 	| aGame aBoard aShip anotherShip ships oneDice anotherDice dices numberOfCells someProbabilities aCellGenerator |
-	"aGame := Game new.."
+
 	numberOfCells := 10.
 	someProbabilities := Dictionary new
 		                     at: 1
@@ -492,11 +492,9 @@ GameTest >> testWhenOneShipGetsToTheWinningLapThenTheGameFinishes [
 		         and: dices
 		         and: ships.
 
-	"aShip throw: dices."
 	aGame throwDiceFor: aShip.
 	newPosition := aGame positionOf: aShip.
 
-	"self assert: (aGame determineTheConsequencesOfTheThrowIn: newPosition forShip: aShip) equals: 'The game has ended, you won!'"
 	self
 		assert: (aGame
 				 determineTheConsequencesOfTheThrowIn: newPosition
@@ -532,7 +530,6 @@ GameTest >> testWhenOneShipGetsToTheWinningLapThenYouCanKnowWhichShipWon [
 		         and: dices
 		         and: ships.
 
-	"aGame throwDiceFor: aShip."
 	aGame executeTurn.
 	newPosition := aGame positionOf: aShip.
 
@@ -571,15 +568,11 @@ GameTest >> testWhenOneShipGetsToTheWormsHolesFirstEntranceThenItIsForwardedToTh
 		         and: dices
 		         and: ships.
 
-	"aShip throw: dices."
-	"aGame throwDiceFor: aShip."
 	aGame executeTurn.
 
 	shipPositionAfterTheDices := aGame positionOf: aShip.
-	"aGame determineTheConsequencesOfTheThrowIn: shipPositionAfterTheDices forShip: aShip."
 
-	"positionAfterDeterminingIfItFallsIntoABlackHole := aShip position."
-	blackHolesSecondEntrance := aBoard wormsHolesSecondEntrance.
+	blackHolesSecondEntrance := aBoard wormHoleSecondEntrance.
 
 	self
 		assert: shipPositionAfterTheDices
@@ -614,15 +607,11 @@ GameTest >> testWhenOneShipGetsToTheWormsHolesSecondEntranceThenItIsForwardedToT
 		         and: dices
 		         and: ships.
 
-	"aShip throw: dices."
-	"aGame throwDiceFor: aShip."
 	aGame executeTurn.
 
 	shipPositionAfterTheDices := aGame positionOf: aShip.
-	"aGame determineTheConsequencesOfTheThrowIn: shipPositionAfterTheDices forShip: aShip."
 
-	"positionAfterDeterminingIfItFallsIntoABlackHole := aGame positionOf: aShip."
-	blackHolesFirstEntrance := aBoard wormsHolesFirstEntrance.
+	blackHolesFirstEntrance := aBoard wormHoleFirstEntrance.
 
 	self
 		assert: shipPositionAfterTheDices
@@ -657,7 +646,6 @@ GameTest >> testWhenOneShipHasTwoUnitsOfFuelAndMakesOneMoveThenItConsumesOneUnit
 		         and: dices
 		         and: ships.
 
-	"aGame throwDiceFor: aShip."
 	aGame executeTurn.
 
 	self assert: (aGame currentFuelFor: aShip) equals: 1
@@ -900,7 +888,6 @@ GameTest >> testWhenOneShipThrowsTheBestThrowThenItRecivesAReward [
 		         and: dices
 		         and: ships.
 
-	"aGame throwDiceFor: aShip."
 	aGame executeTurn.
 	newPosition := aGame positionOf: aShip.
 	

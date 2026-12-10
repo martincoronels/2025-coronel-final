@@ -2,8 +2,8 @@ Class {
 	#name : 'WormHoleCell',
 	#superclass : 'Cell',
 	#instVars : [
-		'wormsHoleFirstEntrance',
-		'wormsHoleSecondEntrance'
+		'wormHoleFirstEntrance',
+		'wormHoleSecondEntrance'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
@@ -18,8 +18,8 @@ WormHoleCell class >> on: aNumberOfCell between: firstEntrance and: secondEntran
 { #category : 'initialization' }
 WormHoleCell >> applyEffectTo: aShip of: aGame [
 
-	(numberOfCell = wormsHoleFirstEntrance ) ifTrue: [ aGame move: aShip by: (wormsHoleSecondEntrance - wormsHoleFirstEntrance) ].
-	(numberOfCell = wormsHoleSecondEntrance ) ifTrue: [ aGame move: aShip by: (wormsHoleFirstEntrance - wormsHoleSecondEntrance) ].	
+	(numberOfCell = wormHoleFirstEntrance ) ifTrue: [ aGame move: aShip by: (wormHoleSecondEntrance - wormHoleFirstEntrance) ].
+	(numberOfCell = wormHoleSecondEntrance ) ifTrue: [ aGame move: aShip by: (wormHoleFirstEntrance - wormHoleSecondEntrance) ].	
 ]
 
 { #category : 'initialization' }
@@ -27,6 +27,6 @@ WormHoleCell >> setUpOn: aNumberOfCell between: firstEntrance and: secondEntranc
 
 	ships := OrderedCollection new.
 	numberOfCell := aNumberOfCell.
-	wormsHoleFirstEntrance := firstEntrance.
-	wormsHoleSecondEntrance := secondEntrance.
+	wormHoleFirstEntrance := firstEntrance.
+	wormHoleSecondEntrance := secondEntrance.
 ]

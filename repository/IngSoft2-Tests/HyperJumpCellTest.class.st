@@ -18,10 +18,7 @@ HyperJumpCellTest >> should: arg1 raise: arg2 withMessageText: arg3 [
 { #category : 'tests' }
 HyperJumpCellTest >> testWhenAFourthShipArrivesToHyperJumpCellThenItAdvancesTheCorrespondingLightYears [
 
-	| aGame aBoard ships oneDice dices expectedPosition firstShip secondShip thirdShip fourthShip numberOfCells cells boardLength distanceValues |
-	"boardLengthInParsecs := 100.
-	cellLengthInParsecs := 10.
-	parsecValues := #( 25 15 10 )."
+	| aGame aBoard ships oneDice dices firstShip secondShip thirdShip fourthShip numberOfCells cells boardLength distanceValues |
 	
 	boardLength := ParsecDistance with: 100.
 	distanceValues := OrderedCollection with: (LightYearDistance with: 75) with: (LightYearDistance with: 45) with: (LightYearDistance with: 30).
@@ -77,10 +74,7 @@ HyperJumpCellTest >> testWhenAFourthShipArrivesToHyperJumpCellThenItAdvancesTheC
 { #category : 'tests' }
 HyperJumpCellTest >> testWhenAFourthShipArrivesToHyperJumpCellThenItAdvancesTheCorrespondingParsecs [
 
-	| aGame aBoard ships oneDice dices expectedPosition firstShip secondShip thirdShip fourthShip numberOfCells cells boardLength distanceValues |
-	"boardLengthInParsecs := 100.
-	cellLengthInParsecs := 10.
-	parsecValues := #( 25 15 10 )."
+	| aGame aBoard ships oneDice dices firstShip secondShip thirdShip fourthShip numberOfCells cells boardLength distanceValues |
 	
 	boardLength := ParsecDistance with: 100.
 	distanceValues := OrderedCollection with: (ParsecDistance with: 25) with: (ParsecDistance with: 15) with: (ParsecDistance with: 10).
@@ -209,11 +203,7 @@ HyperJumpCellTest >> testWhenAHyperJumpCellIsInitializedWithNegativeTotalNumberO
 { #category : 'tests' }
 HyperJumpCellTest >> testWhenASecondShipArrivesToHyperJumpCellThenItAdvancesTheCorrespondingParsecs [
 
-	| aGame aBoard aShip ships oneDice dices expectedPosition anotherShip numberOfCells cells boardLength distanceValues |
-	
-	"boardLengthInParsecs := 100.
-	cellLengthInParsecs := 10.
-	parsecValues := #( 25 15 10 )."
+	| aGame aBoard aShip ships oneDice dices anotherShip numberOfCells cells boardLength distanceValues |
 	
 	boardLength := ParsecDistance with: 100.
 	distanceValues := OrderedCollection with: (ParsecDistance with: 25) with: (ParsecDistance with: 15).
@@ -261,9 +251,6 @@ HyperJumpCellTest >> testWhenASecondShipArrivesToHyperJumpCellThenItAdvancesTheC
 HyperJumpCellTest >> testWhenAShipArrivesToHyperJumpCellAndRunsOutOfFuelToAdvanceThenItReturnsToTheInitialPosition [
 
 	| aGame aBoard aShip ships oneDice dices numberOfCells cells boardLength distanceValues |
-	"boardLengthInParsecs := 100.
-	cellLengthInParsecs := 10.
-	parsecValues := #( 30 15 10 )."
 	
 	boardLength := ParsecDistance with: 100.
 	distanceValues := OrderedCollection with: (ParsecDistance with: 30) with: (ParsecDistance with: 15) with: (ParsecDistance with: 10).
@@ -308,7 +295,7 @@ HyperJumpCellTest >> testWhenAShipArrivesToHyperJumpCellAndRunsOutOfFuelToAdvanc
 { #category : 'tests' }
 HyperJumpCellTest >> testWhenAShipArrivesToHyperJumpCellThenItAdvancesTheCorrespondingLightYears [
 
-	| aGame aBoard aShip ships oneDice dices boardLength distanceValues expectedPosition numberOfCells cells |
+	| aGame aBoard aShip ships oneDice dices boardLength distanceValues  numberOfCells cells |
 	boardLength := ParsecDistance with: 90.
 	distanceValues := OrderedCollection with: (LightYearDistance with: 81).
 
@@ -352,10 +339,9 @@ HyperJumpCellTest >> testWhenAShipArrivesToHyperJumpCellThenItAdvancesTheCorresp
 { #category : 'tests' }
 HyperJumpCellTest >> testWhenAShipArrivesToHyperJumpCellThenItAdvancesTheCorrespondingParsecs [
 
-	| aGame aBoard aShip ships oneDice dices expectedPosition numberOfCells cells distanceValues boardLength |
+	| aGame aBoard aShip ships oneDice dices numberOfCells cells distanceValues boardLength |
 	
 	boardLength := LightYearDistance with: 270.
-	"parsecValues := #( 25 15 10 )."
 	distanceValues := OrderedCollection with: (ParsecDistance with: 25).
 	
 
@@ -399,7 +385,7 @@ HyperJumpCellTest >> testWhenAShipArrivesToHyperJumpCellThenItAdvancesTheCorresp
 { #category : 'tests' }
 HyperJumpCellTest >> testWhenBoardAndDistanceValuesAreBothInLightYearsThenAShipItAdvancesTheCorrespondingLightYears [
 
-	| aGame aBoard aShip ships oneDice dices boardLength distanceValues expectedPosition numberOfCells cells |
+	| aGame aBoard aShip ships oneDice dices boardLength distanceValues numberOfCells cells |
 	boardLength := LightYearDistance with: 270.
 	distanceValues := OrderedCollection with: (LightYearDistance with: 81).
 

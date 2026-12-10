@@ -2,7 +2,6 @@ Class {
 	#name : 'AChargedDeck',
 	#superclass : 'Object',
 	#instVars : [
-		'numberOfFacesOfTheDice',
 		'cards',
 		'discardPile'
 	],
