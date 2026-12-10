@@ -38,7 +38,6 @@ DiceTest >> testWhenDiceIsCreatedWithOneFaceThenHasOneFace [
 
 	| aDice |
 	
-	"aDice:= Dice new."
 	aDice:= Dice withATotalNumberOfFacesOf: 1.
 	
 	self assert: (aDice sizeOfTheDice) equals: 1.

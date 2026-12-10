@@ -82,9 +82,7 @@ BoardTest >> testWhenBoardCreatedWithZeroCellsThenItFails [
 BoardTest >> testWhenBoardIsCreatedWithOneCellThenHasCell [
 
     | aBoard numberOfCells someProbabilities aCellGenerator |
-    "aBoard := Board new."
 
-    "aBoard := Board withATotalNumberOfCellsOf: 1."
 	numberOfCells := 10.
 	someProbabilities := Dictionary new
         at: 0.4 put: (NormalCell initializeCellOn: numberOfCells) ;
@@ -96,7 +94,6 @@ BoardTest >> testWhenBoardIsCreatedWithOneCellThenHasCell [
         yourself.
 	aCellGenerator := CellGenerator basedOn: someProbabilities.
 
-   "aBoard := Board withATotalNumberOfCellsOf: 2 andAWormHoleBetweenCells: 1 and: 2."
 	aBoard := Board withATotalNumberOfCellsOf: 2 generatedWith: aCellGenerator andAWormHoleBetweenCells: 1 and: 2.
 	
 	self assert: (aBoard numberOfCells) equals: 2.
@@ -117,7 +114,6 @@ BoardTest >> testWhenBoardIsSetWithAWormsHoleThenItHasAFirstEntrance [
         yourself.
 	 aCellGenerator := CellGenerator basedOn: someProbabilities.
 	
-    "aBoard := Board withATotalNumberOfCellsOf: 10 andAWormHoleBetweenCells: 2  and: 6."
 	 aBoard := Board withATotalNumberOfCellsOf: 10 generatedWith: aCellGenerator andAWormHoleBetweenCells: 2  and: 6.
 	
     self assert: (aBoard wormsHolesFirstEntrance) equals: 2.
@@ -138,7 +134,6 @@ BoardTest >> testWhenBoardIsSetWithAWormsHoleThenItHasASecondEntrance [
         yourself.
 	 aCellGenerator := CellGenerator basedOn: someProbabilities.
 	
-    "aBoard := Board withATotalNumberOfCellsOf: 10 andAWormHoleBetweenCells: 2  and: 6."
 	 aBoard := Board withATotalNumberOfCellsOf: 10 generatedWith: aCellGenerator andAWormHoleBetweenCells: 2  and: 6.
 
     self assert: (aBoard wormsHolesSecondEntrance ) equals: 6.

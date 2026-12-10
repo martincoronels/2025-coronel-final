@@ -234,7 +234,6 @@ AllyCardTest >> testWhenAShipWithAlliesHasNoEnoughFuelToPlayAndTheFirstAllyNeith
 	aGame executeTurn.
 	aGame executeTurn.
 	
-	"aGame executeTurn."
 	aGame skipTurnFor: anotherSecondShip .
 	
 	aGame executeTurn.
